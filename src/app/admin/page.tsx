@@ -1,8 +1,8 @@
-import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { requireAdmin } from "@/lib/authz";
 import { approveListing, rejectListing } from "./actions";
 
 export default async function AdminPage() {
-  const supabase = await createServerSupabaseClient();
+  const { supabase } = await requireAdmin();
   const { data: listings } = await supabase
     .from("listings")
     .select("*")
