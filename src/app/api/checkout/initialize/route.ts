@@ -22,7 +22,10 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "A valid listing and delivery address are required." }, { status: 400 });
 
   const secret = process.env.PAYSTACK_SECRET_KEY;
-  if (!secret) return NextResponse.json({ error: "Payments are not configured yet." }, { status: 503 });
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!secret || !siteUrl) {
+    return NextResponse.json({ error: "Payments are not configured yet." }, { status: 503 });
+  }
 
   const admin = createAdminSupabaseClient();
   const { data: listing, error: listingError } = await admin
@@ -62,7 +65,7 @@ export async function POST(request: Request) {
       headers: { Authorization: "Bearer " + secret, "Content-Type": "application/json" },
       body: JSON.stringify({
         email: user.email, amount: amountKobo, currency: "NGN", reference,
-        callback_url: process.env.NEXT_PUBLIC_SITE_URL + "/checkout/verify",
+        callback_url: new URL("/checkout/verify", siteUrl).toString(),
         metadata: { buyer_id: user.id, listing_id: listing.id, payment_reference: reference },
       }),
       signal: AbortSignal.timeout(15000),
