@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 
   const admin = createAdminSupabaseClient();
   const { data: intent, error: intentError } = await admin.from("payment_intents")
-    .select("buyer_id,amount_kobo,currency,status,expires_at")
+    .select("buyer_id,listing_id,amount_kobo,currency,status,expires_at")
     .eq("paystack_ref", parsed.data.reference).maybeSingle();
   if (intentError) return NextResponse.json({ error: "Unable to check payment." }, { status: 500 });
   if (!intent || intent.buyer_id !== user.id) return NextResponse.json({ error: "Payment reference not found." }, { status: 404 });
@@ -42,7 +42,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Paystack has not confirmed a successful payment." }, { status: 402 });
   }
   if (payment.reference !== parsed.data.reference || Number(payment.amount) !== Number(intent.amount_kobo) ||
-      payment.currency !== intent.currency || payment.metadata?.buyer_id !== user.id) {
+      payment.currency !== intent.currency || payment.metadata?.buyer_id !== user.id ||
+      payment.metadata?.listing_id !== intent.listing_id || payment.metadata?.payment_reference !== parsed.data.reference) {
     return NextResponse.json({ error: "Payment details did not match this checkout. Contact support before retrying." }, { status: 409 });
   }
 
