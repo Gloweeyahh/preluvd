@@ -52,6 +52,11 @@ revoke update on public.profiles from authenticated;
 grant update (username, full_name, avatar_url, delivery_address)
 on public.profiles to authenticated;
 
+-- Do not expose payout/bank details or privilege flags through the browser API.
+revoke select on public.profiles from anon, authenticated;
+grant select (id, username, full_name, avatar_url, is_seller, seller_approved, delivery_address, created_at)
+on public.profiles to authenticated;
+
 -- Listings: live items are discoverable; owners can see their own drafts;
 -- administrators can review and moderate all listings.
 drop policy if exists "listings_read_visible" on public.listings;
