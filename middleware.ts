@@ -29,7 +29,11 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.pathname,
   );
 
-  if (!user && !isPublic) {
+  // API routes return their own JSON authentication errors; do not redirect
+  // fetch clients to the HTML sign-in page.
+  const isApiRoute = request.nextUrl.pathname.startsWith("/api/");
+
+  if (!user && !isPublic && !isApiRoute) {
     return NextResponse.redirect(new URL("/auth", request.url));
   }
 
