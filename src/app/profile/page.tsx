@@ -1,33 +1,48 @@
-export default function ProfilePage() {
-  return (
-    <main className="min-h-screen bg-[#fff8f8] px-6 py-10">
-      <div className="mx-auto max-w-5xl rounded-[28px] border border-[#f0d8d8] bg-white p-8 shadow-[0_20px_60px_rgba(201,75,107,0.08)]">
-        <div className="flex items-center gap-5">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fce8e8] text-3xl">
-            G
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c94b6b]">
-              Profile
-            </p>
-            <h1 className="mt-2 text-3xl font-black text-[#1a1a1a]">Gloria Emeka</h1>
-          </div>
-        </div>
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createServerSupabaseClient } from "@/lib/supabase-server";
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <div className="rounded-[20px] bg-[#fce8e8] p-5">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#a07070]">Listings</p>
-            <p className="mt-3 text-3xl font-black text-[#1a1a1a]">12</p>
+export default async function ProfilePage() {
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/auth");
+
+  const [{ data: profile }, { count: listingCount }, { count: purchaseCount }, { count: salesCount }, { data: ratings }] = await Promise.all([
+    supabase.from("profiles").select("username,full_name,avatar_url,delivery_address,is_seller,created_at").eq("id", user.id).maybeSingle(),
+    supabase.from("listings").select("id", { count: "exact", head: true }).eq("seller_id", user.id),
+    supabase.from("orders").select("id", { count: "exact", head: true }).eq("buyer_id", user.id),
+    supabase.from("orders").select("id", { count: "exact", head: true }).eq("seller_id", user.id),
+    supabase.from("ratings").select("score").eq("seller_id", user.id),
+  ]);
+
+  const name = profile?.full_name || profile?.username || user.email?.split("@")[0] || "Your account";
+  const averageRating = ratings?.length ? (ratings.reduce((sum, rating) => sum + Number(rating.score), 0) / ratings.length).toFixed(1) : "—";
+  const initial = name.trim().charAt(0).toUpperCase();
+
+  return (
+    <main className="account-page">
+      <div className="account-shell">
+        <div className="account-heading"><p className="section-kicker">YOUR PRELUVD</p><h1>Your account</h1><p>Everything you buy, sell and save, in one place.</p></div>
+        <section className="profile-card">
+          <div className="profile-identity">
+            {profile?.avatar_url ? <img src={profile.avatar_url} alt="" className="profile-avatar" /> : <div className="profile-avatar profile-avatar-fallback">{initial}</div>}
+            <div><p className="section-kicker">MEMBER ACCOUNT</p><h2>{name}</h2><p>{user.email}</p></div>
           </div>
-          <div className="rounded-[20px] bg-[#fce8e8] p-5">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#a07070]">Orders</p>
-            <p className="mt-3 text-3xl font-black text-[#1a1a1a]">08</p>
-          </div>
-          <div className="rounded-[20px] bg-[#fce8e8] p-5">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#a07070]">Rating</p>
-            <p className="mt-3 text-3xl font-black text-[#1a1a1a]">4.8</p>
-          </div>
-        </div>
+          <Link href="/settings" className="account-secondary-button">Account settings ↗</Link>
+        </section>
+        <section className="account-stat-grid" aria-label="Account activity">
+          <div><span>YOUR LISTINGS</span><strong>{listingCount ?? 0}</strong></div>
+          <div><span>YOUR PURCHASES</span><strong>{purchaseCount ?? 0}</strong></div>
+          <div><span>YOUR SALES</span><strong>{salesCount ?? 0}</strong></div>
+          <div><span>SELLER RATING</span><strong>{averageRating}{ratings?.length ? <small> / 5</small> : null}</strong></div>
+        </section>
+        <section className="account-links">
+          <Link href="/orders"><span><strong>Orders & purchases</strong><small>Track purchases and delivery updates</small></span><b>↗</b></Link>
+          <Link href="/seller"><span><strong>Your selling space</strong><small>Manage listings and sales activity</small></span><b>↗</b></Link>
+          <Link href="/cart"><span><strong>Your shopping bag</strong><small>Pick up where you left off</small></span><b>↗</b></Link>
+          <Link href="/notifications"><span><strong>Notifications</strong><small>Updates about your Preluvd activity</small></span><b>↗</b></Link>
+          <Link href="/settings/bank"><span><strong>Payout details</strong><small>Bank and seller payment setup</small></span><b>↗</b></Link>
+        </section>
       </div>
     </main>
   );
