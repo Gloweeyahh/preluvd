@@ -28,7 +28,7 @@ export default async function ProfilePage() {
             {profile?.avatar_url ? <img src={profile.avatar_url} alt="" className="profile-avatar" /> : <div className="profile-avatar profile-avatar-fallback">{initial}</div>}
             <div><p className="section-kicker">MEMBER ACCOUNT</p><h2>{name}</h2><p>{user.email}</p></div>
           </div>
-          <Link href="/settings" className="account-secondary-button">Account settings ↗</Link>
+          <Link href="/settings/bank" className="account-secondary-button">Payout settings ↗</Link>
         </section>
         <section className="account-stat-grid" aria-label="Account activity">
           <div><span>YOUR LISTINGS</span><strong>{listingCount ?? 0}</strong></div>
