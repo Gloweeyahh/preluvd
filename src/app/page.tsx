@@ -69,9 +69,7 @@ function ProductCard({ item, index }: { item: ListingCard; index: number }) {
           {item.condition && <span className="condition-tag">{item.condition}</span>}
         </div>
       </Link>
-      <button className="save-button" aria-label={`Save ${item.title}`} type="button">
-        ♡
-      </button>
+      <span className="save-button" aria-hidden="true">♡</span>
       <div className="product-info">
         <p className="product-category">{item.category || "Pre-loved find"}</p>
         <Link href={`/product/${item.id}`} className="product-title">{item.title}</Link>
