@@ -68,7 +68,18 @@ export default async function MarketplaceHome() {
 
   return (
     <main className="pl-home">
-      <HeroCarousel />
+      <section className="pl-featured-layout" aria-label="Featured collections">
+        <HeroCarousel />
+        <aside className="pl-sell-panel">
+          <div>
+            <span className="pl-sell-eyebrow">A FRESH START FOR YOUR FINDS</span>
+            <h2>Sell your<br />pre-loved items</h2>
+            <p>Give your items a new home and earn from them.</p>
+            <Link href="/sell">Start Selling <span>→</span></Link>
+          </div>
+          <img className="pl-sell-feature-image" src="/images/preluvd-red-purse.webp" alt="" />
+        </aside>
+      </section>
 
       <nav className="pl-category-strip" aria-label="Shop by category">
         {categories.map((category) => (
