@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
+import BrandLogo from "@/components/brand-logo";
 
 function SearchIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="m16 16 4.2 4.2" /></svg>;
@@ -39,7 +40,7 @@ export default async function SiteHeader() {
       </div>
       <header className="pl-header">
         <div className="pl-header-main">
-          <Link href="/" className="pl-wordmark" aria-label="Preluvd home">Preluvd<span>♡</span></Link>
+          <BrandLogo className="pl-wordmark" />
           <nav className="pl-desktop-nav" aria-label="Main navigation">
             <Link href="/categories">Shop <span aria-hidden="true">⌄</span></Link>
             <Link href="/sell">Sell</Link>
