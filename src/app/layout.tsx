@@ -4,8 +4,8 @@ import MobileBottomNav from "@/components/mobile-bottom-nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Preluvd — Good finds, second lives",
-  description: "Discover pre-loved fashion, technology and everyday pieces worth passing on.",
+  title: "Preluvd — Pre-loved. Style-forward.",
+  description: "Buy and sell gently used fashion, beauty, tech and more on Preluvd.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
