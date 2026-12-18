@@ -353,3 +353,64 @@ img { display: block; max-width: 100%; }
  .mobile-nav-sell { width:34px; height:34px; margin-top:-17px; border:3px solid var(--ivory); border-radius:50%; background:var(--wine); color:#fff; box-shadow:0 5px 14px #64162d38; }
  .mobile-nav-sell svg { width:21px; height:21px; }
 }
+
+
+/* Shared Preluvd marketplace catalogue and persistent search */
+.header-search { border-radius:999px; padding:0 10px 0 15px; }
+.header-search > button { flex:0 0 auto; border:0; border-radius:999px; padding:8px 13px; background:var(--wine); color:white; font-size:10px; font-weight:700; cursor:pointer; }
+.header-search > button:hover { background:var(--wine-dark); }
+.catalog-page { min-height:calc(100vh - 120px); padding:42px 5vw 70px; background:var(--ivory); }
+.catalog-shell { width:min(1320px,100%); margin:0 auto; }
+.catalog-heading { padding:8px 0 25px; }
+.catalog-heading .section-kicker { margin:0 0 10px; }
+.catalog-heading h1 { margin:0; color:var(--ink); font-family:"Playfair Display",Georgia,serif; font-size:clamp(34px,4vw,52px); font-weight:500; letter-spacing:-1.4px; }
+.catalog-heading > p:last-child { margin:10px 0 0; color:var(--muted); font-size:13px; }
+.catalog-toolbar { display:flex; align-items:center; justify-content:space-between; padding:13px 0; margin-bottom:17px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--muted); font-size:11px; }
+.catalog-toolbar a { color:var(--wine); font-weight:700; }
+.catalog-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px 17px; }
+.catalog-card { min-width:0; }
+.catalog-image { display:block; aspect-ratio:.82; overflow:hidden; background:#f2e6e1; }
+.catalog-image img { width:100%; height:100%; object-fit:cover; transition:transform .35s; }
+.catalog-card:hover .catalog-image img { transform:scale(1.04); }
+.catalog-card-info { display:grid; gap:7px; padding-top:10px; }
+.catalog-card-info > span { color:#927d78; font-size:9px; text-transform:uppercase; letter-spacing:.08em; }
+.catalog-card-info > a { overflow:hidden; color:var(--ink); font-family:"Playfair Display",Georgia,serif; font-size:17px; text-overflow:ellipsis; white-space:nowrap; }
+.catalog-card-info > strong { color:var(--wine); font-size:13px; }
+.catalog-empty { display:grid; justify-items:center; gap:12px; padding:70px 20px; background:#f7efeb; text-align:center; }
+.catalog-empty h2 { margin:0; font-family:"Playfair Display",Georgia,serif; font-size:28px; font-weight:500; }
+.catalog-empty p { margin:0 0 8px; color:var(--muted); font-size:12px; }
+.categories-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.category-tile { position:relative; min-height:185px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:18px; padding:21px; border:1px solid #eadbd5; background:#f7efeb; transition:background .2s,transform .2s,border-color .2s; }
+.category-tile:hover { background:#f2e2de; border-color:#d9b9b5; transform:translateY(-3px); }
+.category-tile-art { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#fffaf6; color:var(--wine); }
+.category-tile-art svg { width:25px; height:25px; }
+.category-tile-copy { display:grid; gap:5px; }
+.category-tile-copy strong { color:var(--ink); font-family:"Playfair Display",Georgia,serif; font-size:20px; font-weight:500; }
+.category-tile-copy small { max-width:230px; color:var(--muted); font-size:10px; line-height:1.5; }
+.category-tile-arrow { position:absolute; right:18px; bottom:19px; color:var(--rose); font-size:17px; }
+@media(max-width:760px) {
+  .announcement { display:none; }
+  .site-header { position:sticky; top:0; z-index:30; }
+  .header-inner { min-height:112px; padding:0 18px 54px; }
+  .brand { position:absolute; left:18px; top:13px; font-size:27px; }
+  .header-inner > .header-search { display:flex; position:absolute; left:14px; right:14px; top:calc(100% - 49px); max-width:none; height:40px; z-index:2; box-shadow:0 5px 18px #4b102314; }
+  .mobile-search { display:none !important; }
+  .catalog-page { min-height:calc(100vh - 120px); padding:26px 16px 35px; }
+  .catalog-heading { padding:4px 0 20px; }
+  .catalog-heading h1 { font-size:34px; line-height:1.05; }
+  .catalog-heading > p:last-child { font-size:11px; line-height:1.6; }
+  .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 11px; }
+  .catalog-card-info > a { font-size:15px; }
+  .catalog-card-info > span { font-size:8px; }
+  .catalog-card-info > strong { font-size:12px; }
+  .categories-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .category-tile { min-height:155px; padding:14px; gap:13px; }
+  .category-tile-art { width:40px; height:40px; }
+  .category-tile-art svg { width:21px; height:21px; }
+  .category-tile-copy strong { font-size:17px; }
+  .category-tile-copy small { font-size:9px; }
+}
+@media(max-width:360px) {
+  .categories-grid { grid-template-columns:1fr; }
+  .category-tile { min-height:130px; }
+}
