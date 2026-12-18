@@ -23,7 +23,19 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     .order("created_at", { ascending: false });
 
   if (query) request = request.ilike("title", `%${query.replace(/[%_]/g, "")}%`);
-  if (category) request = request.ilike("category", category);
+  if (category) {
+    const categoryTerms: Record<string, string[]> = {
+      fashion: ["fashion", "clothes", "clothing", "apparel"],
+      electronics: ["electronics", "gadgets", "tech"],
+      bags: ["bags", "accessories"],
+      shoes: ["shoes", "footwear"],
+      beauty: ["beauty", "personal care"],
+      home: ["home", "living"],
+      sports: ["sports", "fitness"],
+    };
+    const terms = categoryTerms[category.toLowerCase()] ?? [category];
+    request = request.or(terms.map((term) => `category.ilike.%${term}%`).join(","));
+  }
 
   const { data: listings, error } = await request.limit(60);
   const items = listings ?? [];
