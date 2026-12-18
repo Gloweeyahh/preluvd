@@ -817,3 +817,55 @@ body{font-family:var(--font-sans)}
     letter-spacing: -.4px;
   }
 }
+
+/* Final Preluvd reference corrections */
+.pl-wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2.1px;
+  padding-right: 0;
+}
+.pl-wordmark span {
+  position: absolute;
+  top: -.16em;
+  right: .015em;
+  margin: 0;
+  color: #8b1838;
+  font-family: Georgia, serif;
+  font-size: .56em;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateX(-30%) rotate(12deg);
+}
+.pl-home, .pl-home *:not(svg):not(path),
+.pl-header, .pl-header *:not(svg):not(path),
+.pl-footer, .pl-footer *:not(svg):not(path) {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+.pl-hero-copy h1, .pl-carousel-copy h1,
+.pl-section-heading h2, .pl-promo-card strong,
+.pl-product-copy p, .pl-product-copy strong {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+.pl-hero-copy h1, .pl-carousel-copy h1 {
+  font-weight: 800;
+  letter-spacing: -2.4px;
+}
+.pl-section-heading h2 { font-weight: 800; letter-spacing: -.8px; }
+.pl-product-copy p { font-weight: 500; letter-spacing: -.18px; }
+.pl-product-copy strong { font-weight: 800; letter-spacing: -.25px; }
+.pl-promo-card strong { font-weight: 800; letter-spacing: -.55px; }
+@media (max-width:760px) {
+  .pl-wordmark { font-size:29px; letter-spacing:-1.7px; }
+  .pl-wordmark span {
+    top:-.16em;
+    right:.015em;
+    font-size:.56em;
+    transform:translateX(-30%) rotate(12deg);
+  }
+  .pl-hero-copy h1, .pl-carousel-copy h1 { letter-spacing:-1.05px; }
+}
