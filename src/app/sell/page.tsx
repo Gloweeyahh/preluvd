@@ -2,17 +2,18 @@ import { createListing } from "./actions";
 
 export default function SellPage() {
   return (
-    <main className="min-h-screen bg-[#fff8f8] px-6 py-10">
-      <div className="mx-auto max-w-3xl rounded-[28px] border border-[#f0d8d8] bg-white p-8 shadow-[0_20px_60px_rgba(201,75,107,0.08)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c94b6b]">
-          Seller upload
-        </p>
-        <h1 className="mt-3 text-4xl font-black text-[#1a1a1a]">List an item</h1>
-        <p className="mt-3 text-sm text-[#6a5050]">
+    <main className="sell-page">
+      <div className="sell-shell">
+        <div className="sell-heading">
+          <p className="section-kicker">SELL WITH PRELUVD</p>
+          <h1>Give your good finds<br />a new home.</h1>
+          <p>
           Your item will be reviewed before it goes live. The platform fee is added on approval.
-        </p>
+          </p>
+        </div>
 
-        <form action={createListing} className="mt-8 space-y-5">
+        <form action={createListing} className="sell-form">
+          <h2>Tell us about your item</h2>
           <div>
             <label className="mb-2 block text-sm font-medium text-[#1a1a1a]">Title</label>
             <input
@@ -103,7 +104,7 @@ export default function SellPage() {
 
           <button
             type="submit"
-            className="w-full rounded-2xl bg-[#c94b6b] px-4 py-3 text-sm font-semibold text-white hover:bg-[#b63d5f]"
+            className="sell-submit-button"
           >
             Submit for approval
           </button>

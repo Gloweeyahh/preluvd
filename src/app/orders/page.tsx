@@ -1,36 +1,39 @@
-export default function OrdersPage() {
-  const orders = [
-    { id: "ORD-1024", item: "Ivory slip dress", status: "Shipped" },
-    { id: "ORD-1023", item: "Beige tote bag", status: "In transit" },
-    { id: "ORD-1021", item: "Gold earrings", status: "Delivered" },
-  ];
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createServerSupabaseClient } from "@/lib/supabase-server";
 
-  return (
-    <main className="min-h-screen bg-[#fff8f8] px-6 py-10">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c94b6b]">
-            Orders
-          </p>
-          <h1 className="mt-3 text-4xl font-black text-[#1a1a1a]">Your orders</h1>
-        </div>
+type Order = {
+  id: string; amount: number; status: string; created_at: string;
+  listings: { title: string; listing_photos?: { url: string; is_cover: boolean | null }[] | null } | null;
+};
 
-        <div className="space-y-4">
-          {orders.map((order) => (
-            <div key={order.id} className="rounded-[24px] border border-[#f0d8d8] bg-white p-5 shadow-sm">
-              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#a07070]">{order.id}</p>
-                  <h2 className="mt-2 text-xl font-bold text-[#1a1a1a]">{order.item}</h2>
-                </div>
-                <span className="rounded-full bg-[#fce8e8] px-3 py-1.5 text-sm font-semibold text-[#1a1a1a]">
-                  {order.status}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </main>
-  );
+export default async function OrdersPage() {
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/auth");
+
+  const [{ data: purchases }, { data: sales }] = await Promise.all([
+    supabase.from("orders").select("id,amount,status,created_at,listings(title,listing_photos(url,is_cover))").eq("buyer_id", user.id).order("created_at", { ascending: false }),
+    supabase.from("orders").select("id,amount,status,created_at,listings(title,listing_photos(url,is_cover))").eq("seller_id", user.id).order("created_at", { ascending: false }),
+  ]);
+  const purchaseRows = (purchases ?? []) as unknown as Order[];
+  const saleRows = (sales ?? []) as unknown as Order[];
+
+  function OrderList({ rows, empty }: { rows: Order[]; empty: string }) {
+    if (!rows.length) return <div className="account-empty"><p>{empty}</p><Link href="/search">Explore the marketplace ↗</Link></div>;
+    return <div className="order-list">{rows.map((order) => {
+      const image = order.listings?.listing_photos?.find((photo) => photo.is_cover)?.url ?? order.listings?.listing_photos?.[0]?.url;
+      return <Link href={`/orders/${order.id}`} className="order-row" key={order.id}>
+        {image ? <img src={image} alt="" /> : <div className="order-image-placeholder">P.</div>}
+        <span className="order-main"><strong>{order.listings?.title ?? "Marketplace item"}</strong><small>Placed {new Date(order.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</small><small className="order-id">Order {order.id.slice(0, 8).toUpperCase()}</small></span>
+        <span className="order-side"><strong>₦{Number(order.amount).toLocaleString("en-NG")}</strong><small className={`status-pill status-${order.status.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{order.status.replaceAll("_", " ")}</small></span>
+      </Link>;
+    })}</div>;
+  }
+
+  return <main className="account-page"><div className="account-shell">
+    <div className="account-heading"><p className="section-kicker">YOUR ACTIVITY</p><h1>Orders & sales</h1><p>Keep track of the pieces moving between good homes.</p></div>
+    <section className="orders-section"><div className="orders-section-heading"><h2>Purchases</h2><span>{purchaseRows.length} orders</span></div><OrderList rows={purchaseRows} empty="You haven't purchased anything yet. Your next favourite piece is waiting." /></section>
+    <section className="orders-section"><div className="orders-section-heading"><h2>Sales</h2><span>{saleRows.length} orders</span></div><OrderList rows={saleRows} empty="No sales yet. Your next chapter as a seller starts with a listing." /></section>
+  </div></main>;
 }

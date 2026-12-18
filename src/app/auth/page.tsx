@@ -1,5 +1,6 @@
 "use client";
 
+import BrandLogo from "@/components/brand-logo";
 import { createClient } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -7,6 +8,7 @@ import { FormEvent, useState } from "react";
 export default function AuthPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +18,6 @@ export default function AuthPage() {
     event.preventDefault();
     setLoading(true);
     setError(null);
-
     const supabase = createClient();
 
     try {
@@ -25,25 +26,20 @@ export default function AuthPage() {
           email,
           password,
           options: {
+            data: { full_name: fullName.trim() },
             emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
         });
-
         if (signUpError) throw signUpError;
       } else {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-
+        const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
       }
 
       router.push("/home");
       router.refresh();
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Authentication failed.";
-      setError(message);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Authentication failed.");
     } finally {
       setLoading(false);
     }
@@ -52,114 +48,69 @@ export default function AuthPage() {
   const handleGoogleLogin = async () => {
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { error: authError } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
+        options: { redirectTo: `${window.location.origin}/auth/callback` },
       });
-
-      if (error) throw error;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Google sign-in failed.");
+      if (authError) throw authError;
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Google sign-in failed.");
     }
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#fff8f8] px-6 py-16">
-      <div className="w-full max-w-md rounded-[28px] border border-[#f0d8d8] bg-white p-8 shadow-[0_20px_60px_rgba(201,75,107,0.08)]">
-        <div className="mb-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c94b6b]">
-            Preluvd
-          </p>
-          <h1 className="mt-3 text-3xl font-black text-[#1a1a1a]">
-            {mode === "sign-in" ? "Welcome back" : "Create your account"}
-          </h1>
-        </div>
-
-        <div className="mb-6 flex rounded-full bg-[#fce8e8] p-1">
-          <button
-            type="button"
-            onClick={() => setMode("sign-in")}
-            className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold transition ${
-              mode === "sign-in" ? "bg-white text-[#1a1a1a] shadow-sm" : "text-[#6a5050]"
-            }`}
-          >
-            Sign in
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("sign-up")}
-            className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold transition ${
-              mode === "sign-up" ? "bg-white text-[#1a1a1a] shadow-sm" : "text-[#6a5050]"
-            }`}
-          >
-            Sign up
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleGoogleLogin}
-          className="mb-5 flex w-full items-center justify-center gap-2 rounded-2xl border border-[#f0d8d8] bg-white px-4 py-3 text-sm font-semibold text-[#1a1a1a] transition hover:bg-[#fff5f5]"
-        >
-          <span>G</span>
-          Continue with Google
-        </button>
-
-        <div className="mb-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-[#f0d8d8]" />
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#a07070]">or</span>
-          <div className="h-px flex-1 bg-[#f0d8d8]" />
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-[#1a1a1a]">Email</label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-2xl border border-[#f0d8d8] bg-[#fffaf9] px-4 py-3 text-sm outline-none transition focus:border-[#c94b6b]"
-              placeholder="you@example.com"
-            />
+    <main className="auth-page">
+      <div className="auth-layout">
+        <aside className="auth-visual">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1200&q=90" alt="" />
+          <div className="auth-visual-copy">
+            <BrandLogo className="auth-visual-logo" />
+            <p>Good style deserves<br />another chapter.</p>
+            <span>PRE-LOVED. STYLE-FORWARD.</span>
           </div>
+        </aside>
+        <section className="auth-panel">
+          <div className="auth-card">
+            <BrandLogo className="auth-brand" />
+            <p className="auth-eyebrow">YOUR PRELUVD ACCOUNT</p>
+            <h1>{mode === "sign-in" ? "Welcome back" : "Create your account"}</h1>
+            <p className="auth-intro">Sign in to continue your pre-loved journey.</p>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-[#1a1a1a]">Password</label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-2xl border border-[#f0d8d8] bg-[#fffaf9] px-4 py-3 text-sm outline-none transition focus:border-[#c94b6b]"
-              placeholder="••••••••"
-            />
-          </div>
-
-          {mode === "sign-in" ? (
-            <div className="text-right">
-              <a href="/auth/forgot-password" className="text-sm font-medium text-[#c94b6b]">
-                Forgot password?
-              </a>
+            <div className="auth-mode-switch" role="tablist" aria-label="Account action">
+              <button type="button" role="tab" aria-selected={mode === "sign-in"} className={mode === "sign-in" ? "is-active" : ""} onClick={() => setMode("sign-in")}>Sign in</button>
+              <button type="button" role="tab" aria-selected={mode === "sign-up"} className={mode === "sign-up" ? "is-active" : ""} onClick={() => setMode("sign-up")}>Create account</button>
             </div>
-          ) : null}
 
-          {error ? (
-            <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {error}
-            </p>
-          ) : null}
+            <button type="button" onClick={handleGoogleLogin} className="auth-google-button">
+              <span aria-hidden="true">G</span> Continue with Google
+            </button>
+            <div className="auth-divider"><span>or continue with email</span></div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-2xl bg-[#c94b6b] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#b63d5f] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading ? "Please wait..." : mode === "sign-in" ? "Sign in" : "Create account"}
-          </button>
-        </form>
+            <form onSubmit={handleSubmit} className="auth-form">
+              {mode === "sign-up" && (
+                <label>
+                  <span>Full name</span>
+                  <input type="text" required autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Your full name" />
+                </label>
+              )}
+              <label>
+                <span>Email address</span>
+                <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
+              </label>
+              <label>
+                <span>Password</span>
+                <input type="password" required autoComplete={mode === "sign-in" ? "current-password" : "new-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" />
+              </label>
+              {mode === "sign-in" && <a className="auth-forgot-link" href="/auth/forgot-password">Forgot password?</a>}
+              {error && <p role="alert" className="auth-error">{error}</p>}
+              <button type="submit" className="auth-submit-button" disabled={loading}>
+                {loading ? "Please wait..." : mode === "sign-in" ? "Sign in" : "Create account"}
+              </button>
+            </form>
+
+            <p className="auth-terms">By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+          </div>
+        </section>
       </div>
     </main>
   );

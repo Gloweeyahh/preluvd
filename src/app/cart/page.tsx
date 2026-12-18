@@ -1,66 +1,113 @@
-export default function CartPage() {
-  const items = [
-    { name: "Ivory slip dress", price: 12500, qty: 1 },
-    { name: "Gold earrings", price: 4200, qty: 1 },
-  ];
+import Link from "next/link";
+import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { redirect } from "next/navigation";
+import { removeFromCart } from "./actions";
+import CheckoutButton from "./checkout-button";
 
-  const subtotal = items.reduce((total, item) => total + item.price * item.qty, 0);
-  const fee = Math.ceil(subtotal * 0.1);
-  const total = subtotal + fee;
+export default async function CartPage() {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect("/auth");
+
+  const [{ data: cartItems }, { data: profile }] = await Promise.all([
+    supabase
+      .from("cart_items")
+      .select(
+        "id,listing_id,created_at,listings(id,title,price,listed_price,status,seller_id,category,condition,listing_photos(url,is_cover))"
+      )
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("profiles")
+      .select("delivery_address")
+      .eq("id", user.id)
+      .maybeSingle(),
+  ]);
+
+  // Supabase may infer this relationship as an array. Normalise it
+  // so the cart page consistently works with one listing per cart item.
+  const items = (cartItems ?? [])
+    .map((item) => {
+      const listing = Array.isArray(item.listings)
+        ? item.listings[0]
+        : item.listings;
+
+      return { ...item, listing };
+    })
+    .filter((item) => item.listing?.status === "live");
+
+  const subtotal = items.reduce(
+    (sum, item) =>
+      sum +
+      Number(item.listing?.listed_price ?? item.listing?.price ?? 0),
+    0
+  );
 
   return (
-    <main className="min-h-screen bg-[#fff8f8] px-6 py-10">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c94b6b]">
-            Cart
-          </p>
-          <h1 className="mt-3 text-4xl font-black text-[#1a1a1a]">Your bag</h1>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-          <div className="space-y-4">
-            {items.map((item) => (
-              <div key={item.name} className="rounded-[24px] border border-[#f0d8d8] bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fce8e8] text-2xl">
-                      👗
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-bold text-[#1a1a1a]">{item.name}</h2>
-                      <p className="text-sm text-[#6a5050]">Qty: {item.qty}</p>
-                    </div>
-                  </div>
-                  <p className="text-lg font-black text-[#1a1a1a]">₦{item.price.toLocaleString("en-NG")}</p>
-                </div>
-              </div>
-            ))}
+    <main className="cart-page">
+      <div className="cart-shell">
+        <div className="cart-heading">
+          <div>
+            <p className="section-kicker">YOUR PRELUVD</p>
+            <h1>Your bag</h1>
+            <p>Good finds, all in one place.</p>
           </div>
-
-          <aside className="rounded-[28px] border border-[#f0d8d8] bg-white p-6 shadow-[0_20px_60px_rgba(201,75,107,0.08)]">
-            <h2 className="text-2xl font-black text-[#1a1a1a]">Summary</h2>
-
-            <div className="mt-6 space-y-3 text-sm text-[#6a5050]">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span className="font-semibold text-[#1a1a1a]">₦{subtotal.toLocaleString("en-NG")}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Buyer protection fee</span>
-                <span className="font-semibold text-[#1a1a1a]">₦{fee.toLocaleString("en-NG")}</span>
-              </div>
-              <div className="flex justify-between border-t border-[#f0d8d8] pt-3 text-base font-bold text-[#1a1a1a]">
-                <span>Total</span>
-                <span>₦{total.toLocaleString("en-NG")}</span>
-              </div>
-            </div>
-
-            <button className="mt-8 w-full rounded-2xl bg-[#c94b6b] px-4 py-3 text-sm font-semibold text-white">
-              Pay with Paystack
-            </button>
-          </aside>
+          <span>{items.length} {items.length === 1 ? "item" : "items"}</span>
         </div>
+
+        {items.length === 0 ? (
+          <div className="cart-empty">
+            <span aria-hidden="true">♡</span>
+            <h2>Your bag is waiting for something lovely.</h2>
+            <p>Browse the marketplace and find a pre-loved piece to make your own.</p>
+            <Link href="/search" className="cart-continue-button">Explore items <span>→</span></Link>
+          </div>
+        ) : (
+          <div className="cart-layout">
+            <div className="cart-items">
+              {items.map((item) => {
+                const listing = item.listing!;
+                const price = Number(listing.listed_price ?? listing.price ?? 0);
+                const photos = listing.listing_photos as { url: string; is_cover: boolean | null }[] | null;
+                const image = photos?.find((photo) => photo.is_cover)?.url ?? photos?.[0]?.url;
+
+                return (
+                  <section key={item.id} className="cart-row">
+                    <Link href={`/product/${listing.id}`} className="cart-item-image" aria-label={`View ${listing.title}`}>
+                      {image ? <img src={image} alt="" /> : <span>Pre-loved</span>}
+                    </Link>
+                    <div className="cart-item-copy">
+                      <p>{listing.category || "Pre-loved find"}</p>
+                      <Link href={`/product/${listing.id}`}><h2>{listing.title}</h2></Link>
+                      <span>{listing.condition || "Gently loved"}</span>
+                      <strong>₦{price.toLocaleString("en-NG")}</strong>
+                    </div>
+                    <div className="cart-item-actions">
+                      <CheckoutButton
+                        listingId={listing.id}
+                        defaultDeliveryAddress={profile?.delivery_address ?? ""}
+                      />
+                      <form action={removeFromCart}>
+                        <input type="hidden" name="cartItemId" value={item.id} />
+                        <button className="cart-remove-button">Remove</button>
+                      </form>
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+            <aside className="cart-summary">
+              <h2>Order summary</h2>
+              <div><span>Subtotal</span><strong>₦{subtotal.toLocaleString("en-NG")}</strong></div>
+              <div className="cart-summary-total"><span>Total</span><strong>₦{subtotal.toLocaleString("en-NG")}</strong></div>
+              <p>Checkout is completed one item at a time so every payment is matched to its listing and escrow record.</p>
+              <Link href="/search" className="cart-continue-link">Continue shopping</Link>
+            </aside>
+          </div>
+        )}
       </div>
     </main>
   );
