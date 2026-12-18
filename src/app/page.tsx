@@ -94,9 +94,9 @@ export default async function MarketplaceHome() {
       </section>
 
       <section className="pl-promo-grid" aria-label="Explore the marketplace">
-        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small><b>Shop the edit <i>→</i></b></span><img src="https://pngimg.com/d/cap_PNG5684.png" alt="" /></Link>
-        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small><b>See what’s new <i>→</i></b></span><img src="https://pngimg.com/d/handbag_PNG6425.png" alt="" /></Link>
-        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small><b>Explore brands <i>→</i></b></span><img src="https://pngimg.com/d/sneakers_PNG5815.png" alt="" /></Link>
+        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small><b>Shop the edit <i>→</i></b></span><img src="https://pngimg.com/uploads/cap/cap_PNG5684.png" alt="" /></Link>
+        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small><b>See what’s new <i>→</i></b></span><img src="https://pngimg.com/uploads/women_bag/women_bag_PNG6425.png" alt="" /></Link>
+        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small><b>Explore brands <i>→</i></b></span><img src="https://pngimg.com/uploads/vans/vans_PNG12.png" alt="" /></Link>
       </section>
       <section className="pl-trust" id="how-it-works"><span>Buy with confidence</span><span>Give good things another life</span><span>Find value in every piece</span></section>
       <footer className="pl-footer"><Link href="/">Preluvd<span className="pl-footer-heart">♡</span></Link><span>Pre-loved. Style-forward.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/sell">Sell with us</Link></div></footer>
