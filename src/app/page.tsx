@@ -10,25 +10,24 @@ type ListingCard = {
   category: string | null;
   condition: string | null;
   listing_photos?: { url: string; is_cover: boolean | null }[] | null;
-  profiles?: { username: string | null } | null;
 };
 
 const categories = [
-  { name: "Fashion", icon: "fashion", slug: "fashion" },
-  { name: "Tech", icon: "electronics", slug: "electronics" },
-  { name: "Bags", icon: "bags", slug: "bags" },
-  { name: "Shoes", icon: "shoes", slug: "shoes" },
-  { name: "Home", icon: "home", slug: "home" },
-  { name: "Beauty", icon: "beauty", slug: "beauty" },
-  { name: "Sport", icon: "sports", slug: "sports" },
-  { name: "More", icon: "other", slug: "others" },
+  { name: "Fashion & Apparel", short: "Fashion", icon: "fashion", slug: "fashion" },
+  { name: "Electronics & Gadgets", short: "Gadgets", icon: "electronics", slug: "electronics" },
+  { name: "Bags & Accessories", short: "Bags", icon: "bags", slug: "bags" },
+  { name: "Shoes", short: "Shoes", icon: "shoes", slug: "shoes" },
+  { name: "Beauty & Personal Care", short: "Beauty", icon: "beauty", slug: "beauty" },
+  { name: "Home & Living", short: "Home", icon: "home", slug: "home" },
+  { name: "Sports & Fitness", short: "Sports", icon: "sports", slug: "sports" },
+  { name: "All Categories", short: "All", icon: "other", slug: "others" },
 ] as const;
 
 const fallbackImages = [
   "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&q=85",
-  "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=900&q=85",
   "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=900&q=85",
-  "https://images.unsplash.com/photo-1544117519-31a4b719223d?w=900&q=85",
+  "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=85",
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85",
 ];
 
 function money(value: number) {
@@ -40,15 +39,14 @@ function ProductCard({ item, index }: { item: ListingCard; index: number }) {
     ?? item.listing_photos?.[0]?.url
     ?? fallbackImages[index % fallbackImages.length];
   return (
-    <article className="product-card">
-      <Link href={`/product/${item.id}`} className="product-image-link">
-        <div className="product-image"><img src={image} alt={item.title} loading={index > 2 ? "lazy" : "eager"} /></div>
+    <article className="pl-product-card">
+      <Link href={`/product/${item.id}`} className="pl-product-image">
+        <img src={image} alt={item.title} loading={index > 3 ? "lazy" : "eager"} />
+        <span className="pl-save-heart" aria-hidden="true">♡</span>
       </Link>
-      <span className="product-condition">{item.condition || "Pre-loved"}</span>
-      <div className="product-info">
-        <p className="product-category">{item.category || "A good find"}</p>
-        <Link href={`/product/${item.id}`} className="product-title">{item.title}</Link>
-        <div className="product-meta"><strong>{money(Number(item.listed_price ?? item.price))}</strong><span>View piece ↗</span></div>
+      <div className="pl-product-copy">
+        <p>{item.title}</p>
+        <strong>{money(Number(item.listed_price ?? item.price))}</strong>
       </div>
     </article>
   );
@@ -59,85 +57,68 @@ export default async function MarketplaceHome() {
   try {
     const supabase = await createServerSupabaseClient();
     const { data } = await supabase.from("listings")
-      .select("id,title,price,listed_price,category,condition,listing_photos(url,is_cover),profiles!listings_seller_id_fkey(username)")
-      .eq("status", "live").order("created_at", { ascending: false }).limit(8);
+      .select("id,title,price,listed_price,category,condition,listing_photos(url,is_cover)")
+      .eq("status", "live").order("created_at", { ascending: false }).limit(10);
     listings = (data ?? []) as unknown as ListingCard[];
   } catch {
     listings = [];
   }
 
   return (
-    <main className="marketplace">
-      <section className="hero hero-desktop">
-        <div className="hero-copy">
-          <p className="hero-kicker">A marketplace for the well-loved</p>
-          <h1>Good things<br />deserve <em>another life.</em></h1>
-          <p className="hero-description">Discover pre-loved pieces with more to give. Find something you love, or pass something on.</p>
-          <div className="hero-actions">
-            <Link href="/search" className="button button-primary">Explore the marketplace <span>↗</span></Link>
-            <Link href="/sell" className="button button-text">Give an item a new home</Link>
+    <main className="pl-home">
+      <section className="pl-hero">
+        <div className="pl-hero-primary">
+          <div className="pl-hero-copy">
+            <span className="pl-pill">PRE-LOVED MARKETPLACE</span>
+            <h1>Fashion finds<br />that feel new</h1>
+            <p>Buy and sell quality pre-loved fashion, beauty, gadgets and more.</p>
+            <Link href="/search" className="pl-cta">Shop Now <span>→</span></Link>
           </div>
-          <div className="hero-footnote"><span className="hero-footnote-line" /> Thoughtful finds. Better value. Less waste.</div>
+          <div className="pl-hero-model">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1100&q=90" alt="Fashion portrait" />
+          </div>
         </div>
-        <div className="hero-visual" aria-label="Editorial fashion portrait">
-          <div className="hero-orbit hero-orbit-one" /><div className="hero-orbit hero-orbit-two" />
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1200&q=90" alt="Fashion portrait styled for the Preluvd editorial" />
-          <div className="hero-side-note">Find your<br /><em>next favourite.</em></div>
-          <div className="hero-edition"><span>PRELUVD EDITION 01</span><strong>Style is better<br />when it circulates.</strong></div>
-        </div>
+        <aside className="pl-sell-panel">
+          <div>
+            <h2>Sell your<br />pre-loved items</h2>
+            <p>Give your items a new home and earn from them.</p>
+            <Link href="/sell">Start Selling <span>→</span></Link>
+          </div>
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=700&q=85" alt="" />
+        </aside>
       </section>
 
-      <section className="hero-mobile">
-        <div className="mobile-hero-copy">
-          <p className="hero-kicker">THE PRELUVD EDIT</p>
-          <h1>Good things<br />deserve <em>another life.</em></h1>
-          <p>Find pre-loved pieces worth falling for.</p>
-          <Link href="/search" className="button button-primary">Explore pieces <span>↗</span></Link>
-        </div>
-        <div className="mobile-hero-image"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=85" alt="Preluvd fashion editorial" /></div>
-      </section>
+      <nav className="pl-category-strip" aria-label="Shop by category">
+        {categories.map((category) => (
+          <Link href={`/search?category=${category.slug}`} className="pl-category-item" key={category.slug}>
+            <span className="pl-category-icon"><CategoryIcon name={category.icon} /></span>
+            <span className="pl-category-name"><span className="pl-category-desktop">{category.name}</span><span className="pl-category-mobile">{category.short}</span></span>
+          </Link>
+        ))}
+      </nav>
 
-      <section className="category-section" aria-label="Shop by category">
-        <div className="category-heading"><p className="section-kicker">A WORLD OF GOOD FINDS</p><h2>Explore the edit</h2></div>
-        <div className="category-strip">
-          {categories.map((category) => (
-            <Link href={`/search?category=${category.slug}`} className="category-item" key={category.slug}>
-              <span className="category-icon"><CategoryIcon name={category.icon} /></span>
-              <span>{category.name}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="trending-section">
-        <div className="section-heading">
-          <div><p className="section-kicker">CURATED FOR YOU</p><h2>Worth a <em>closer look.</em></h2></div>
-          <Link href="/search" className="text-link">Discover everything <span>↗</span></Link>
-        </div>
-        {listings.length > 0 ? (
-          <div className="product-grid">
-            {listings.slice(0, 8).map((item, index) => <ProductCard item={item} index={index} key={item.id} />)}
+      <section className="pl-trending">
+        <div className="pl-section-heading"><h2>Trending on Preluvd <span>🔥</span></h2><Link href="/search">See All <span>→</span></Link></div>
+        {listings.length ? (
+          <div className="pl-product-grid">
+            {listings.slice(0, 5).map((item, index) => <ProductCard item={item} index={index} key={item.id} />)}
           </div>
         ) : (
-          <div className="empty-market">
-            <div><p className="section-kicker">THE FIRST FINDS ARE ON THEIR WAY</p><h3>Make room for<br /><em>something lovely.</em></h3><p>Be among the first to give a good piece its next chapter.</p><Link href="/sell" className="button button-primary">List your first piece <span>↗</span></Link></div>
-            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&q=85" alt="A beautifully made pre-loved handbag" />
+          <div className="pl-empty-market">
+            <h3>Be first to discover the good stuff.</h3>
+            <p>New pre-loved pieces will appear here as sellers list them.</p>
+            <Link href="/sell">List your first item →</Link>
           </div>
         )}
       </section>
 
-      <section className="sell-editorial">
-        <div className="sell-editorial-image"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=1100&q=90" alt="A thoughtfully styled handbag ready for its next owner" /></div>
-        <div className="sell-editorial-copy"><p className="section-kicker">YOUR CLOSET HAS GOOD STORIES</p><h2>Ready to pass<br />something <em>on?</em></h2><p>Give the pieces you no longer reach for a chance to be someone else's new favourite.</p><Link href="/sell" className="button button-primary">Sell on Preluvd <span>↗</span></Link></div>
+      <section className="pl-promo-grid" aria-label="Explore the marketplace">
+        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small></span><img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=600&q=85" alt="" /></Link>
+        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small></span><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=85" alt="" /></Link>
+        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small></span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=85" alt="" /></Link>
       </section>
-
-      <section className="trust-strip" id="why-preluvd">
-        <div><span className="trust-icon">01</span><p><strong>Shop with confidence</strong><small>Thoughtful, protected transactions</small></p></div>
-        <div><span className="trust-icon">02</span><p><strong>Choose a better cycle</strong><small>Keep good things in use</small></p></div>
-        <div><span className="trust-icon">03</span><p><strong>Find real value</strong><small>Pieces with more to give</small></p></div>
-      </section>
-
-      <footer className="site-footer"><Link href="/" className="footer-brand">Preluvd.</Link><p>Good things deserve another life.</p><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/sell">Sell with us</Link></div><small>© {new Date().getFullYear()} Preluvd</small></footer>
+      <section className="pl-trust" id="how-it-works"><span>Buy with confidence</span><span>Give good things another life</span><span>Find value in every piece</span></section>
+      <footer className="pl-footer"><Link href="/">Preluvd♡</Link><span>Pre-loved. Style-forward.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/sell">Sell with us</Link></div></footer>
     </main>
   );
 }
