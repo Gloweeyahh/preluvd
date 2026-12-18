@@ -617,3 +617,9 @@ img { display: block; max-width: 100%; }
  .category-tile-copy strong{font-size:17px}
  .category-tile-copy small{font-size:9px}
 }
+
+@media(max-width:760px){
+  .pl-category-item:nth-child(5){display:none}
+  .pl-category-item:nth-child(6),.pl-category-item:nth-child(7){display:none}
+  .pl-category-item:nth-child(8){display:flex;order:5}
+}
