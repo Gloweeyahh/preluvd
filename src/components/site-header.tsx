@@ -17,11 +17,11 @@ function Brand() {
 }
 
 function SearchIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="m16 16 4.2 4.2" /></svg>;
 }
 
 function BagIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l-1.2 12h-12L4.5 8Z"/><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"/></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l-1.2 12h-12L4.5 8Z" /><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9" /></svg>;
 }
 
 export default async function SiteHeader() {
@@ -46,23 +46,23 @@ export default async function SiteHeader() {
         <div className="header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
-            <Link href="/search">Marketplace</Link>
+            <Link href="/">Home</Link>
+            <Link href="/categories">Categories</Link>
             <Link href="/sell">Sell on Preluvd</Link>
             <Link href="/#why-preluvd">Our story</Link>
-            <Link href="/privacy">Help</Link>
           </nav>
           <form action="/search" className="header-search" role="search">
             <SearchIcon />
             <input name="q" placeholder="Search pieces, brands and more" aria-label="Search marketplace" />
+            <button type="submit" aria-label="Submit search">Search</button>
           </form>
           <div className="header-actions">
             <Link href="/profile" className="header-icon" aria-label="Your profile and saved items">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.8c0 5.1-8.2 10.1-8.2 10.1S3.8 13.9 3.8 8.8a4.2 4.2 0 0 1 8.2-1.1 4.2 4.2 0 0 1 8.2 1.1Z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.8c0 5.1-8.2 10.1-8.2 10.1S3.8 13.9 3.8 8.8a4.2 4.2 0 0 1 8.2-1.1 4.2 4.2 0 0 1 8.2 1.1Z" /></svg>
             </Link>
             <Link href="/cart" className="header-icon" aria-label="Shopping bag"><BagIcon /></Link>
             <Link href="/profile" className="avatar" aria-label="Your account">{initial}</Link>
           </div>
-          <Link href="/search" className="mobile-search" aria-label="Search marketplace"><SearchIcon /></Link>
         </div>
       </header>
     </>
