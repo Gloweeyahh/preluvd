@@ -37,13 +37,13 @@ npm run dev
 ## Production deploy checklist
 
 1. Create Supabase project and run the database SQL schema.
-2. Configure auth flows and redirect URLs.
+2. In Supabase Auth URL Configuration, set the Site URL to `https://preluvd.vercel.app` and allow `https://preluvd.vercel.app/auth/callback` and `https://preluvd.vercel.app/auth/reset-password` as redirect URLs. Keep localhost URLs only for local development.
 3. Create storage bucket for listing photos.
 4. Add Paystack production keys.
 5. Add Resend sender and API key.
 6. Push repo to GitHub.
 7. Import project to Vercel.
-8. Add all environment variables in Vercel.
+8. Add all environment variables in Vercel, including `NEXT_PUBLIC_SITE_URL=https://preluvd.vercel.app`.
 9. Deploy and test signup, seller upload, admin approval, checkout, and escrow release.
 
 ## Core pricing model
