@@ -684,3 +684,136 @@ body{font-family:var(--font-sans)}
  .pl-carousel-copy h1{font-size:21px}
  .pl-carousel-copy p{font-size:9px}
 }
+
+
+/* Reference-match pass: tighten the raised heart and unify marketplace typography */
+.pl-wordmark {
+  position: relative;
+  display: inline-block;
+  padding-right: .08em;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2.1px;
+}
+.pl-wordmark span {
+  position: absolute;
+  top: -.19em;
+  right: -.035em;
+  margin: 0;
+  color: #8b1838;
+  font-family: Georgia, serif;
+  font-size: .62em;
+  font-weight: 400;
+  line-height: 1;
+  transform: rotate(12deg);
+}
+.pl-home,
+.pl-header,
+.pl-footer {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+.pl-desktop-nav a {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -.2px;
+}
+.pl-search input {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: -.1px;
+}
+.pl-hero-copy h1,
+.pl-carousel-copy h1 {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -2.6px;
+}
+.pl-hero-copy p,
+.pl-carousel-copy p {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-weight: 450;
+  letter-spacing: -.15px;
+}
+.pl-pill,
+.pl-cta,
+.pl-category-name,
+.pl-section-heading,
+.pl-product-copy,
+.pl-promo-card,
+.pl-trust {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+.pl-section-heading h2 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.9px;
+}
+.pl-section-heading > a {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.15px;
+}
+.pl-category-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -.15px;
+}
+.pl-product-copy p {
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.15px;
+}
+.pl-product-copy strong {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.25px;
+}
+.pl-promo-card strong {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.65px;
+}
+.pl-promo-card small {
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -.1px;
+}
+.pl-promo-card b {
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: -.1px;
+}
+@media (max-width: 760px) {
+  .pl-wordmark {
+    font-size: 29px;
+    letter-spacing: -1.7px;
+  }
+  .pl-wordmark span {
+    top: -.19em;
+    right: -.035em;
+    font-size: .62em;
+  }
+  .pl-section-heading h2 {
+    font-size: 18px;
+    letter-spacing: -.55px;
+  }
+  .pl-product-copy p {
+    font-size: 10px;
+    font-weight: 550;
+  }
+  .pl-product-copy strong {
+    font-size: 12px;
+  }
+  .pl-promo-card strong {
+    font-size: 15px;
+    letter-spacing: -.4px;
+  }
+}
