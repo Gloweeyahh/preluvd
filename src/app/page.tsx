@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CategoryIcon from "@/components/category-icon";
+import HeroCarousel from "@/components/hero-carousel";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 
 type ListingCard = {
@@ -66,27 +67,7 @@ export default async function MarketplaceHome() {
 
   return (
     <main className="pl-home">
-      <section className="pl-hero">
-        <div className="pl-hero-primary">
-          <div className="pl-hero-copy">
-            <span className="pl-pill">PRE-LOVED MARKETPLACE</span>
-            <h1>Fashion finds<br />that feel new</h1>
-            <p>Buy and sell quality pre-loved fashion, beauty, gadgets and more.</p>
-            <Link href="/search" className="pl-cta">Shop Now <span>→</span></Link>
-          </div>
-          <div className="pl-hero-model">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1100&q=90" alt="Fashion portrait" />
-          </div>
-        </div>
-        <aside className="pl-sell-panel">
-          <div>
-            <h2>Sell your<br />pre-loved items</h2>
-            <p>Give your items a new home and earn from them.</p>
-            <Link href="/sell">Start Selling <span>→</span></Link>
-          </div>
-          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=700&q=85" alt="" />
-        </aside>
-      </section>
+      <HeroCarousel />
 
       <nav className="pl-category-strip" aria-label="Shop by category">
         {categories.map((category) => (
@@ -113,12 +94,12 @@ export default async function MarketplaceHome() {
       </section>
 
       <section className="pl-promo-grid" aria-label="Explore the marketplace">
-        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small></span><img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=600&q=85" alt="" /></Link>
-        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small></span><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=85" alt="" /></Link>
-        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small></span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=85" alt="" /></Link>
+        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small><b>Shop the edit <i>→</i></b></span><img src="https://pngimg.com/d/cap_PNG5684.png" alt="" /></Link>
+        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small><b>See what’s new <i>→</i></b></span><img src="https://pngimg.com/d/handbag_PNG6425.png" alt="" /></Link>
+        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small><b>Explore brands <i>→</i></b></span><img src="https://pngimg.com/d/sneakers_PNG5815.png" alt="" /></Link>
       </section>
       <section className="pl-trust" id="how-it-works"><span>Buy with confidence</span><span>Give good things another life</span><span>Find value in every piece</span></section>
-      <footer className="pl-footer"><Link href="/">Preluvd♡</Link><span>Pre-loved. Style-forward.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/sell">Sell with us</Link></div></footer>
+      <footer className="pl-footer"><Link href="/">Preluvd<span className="pl-footer-heart">♡</span></Link><span>Pre-loved. Style-forward.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/sell">Sell with us</Link></div></footer>
     </main>
   );
 }
