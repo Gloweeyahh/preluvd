@@ -17,9 +17,9 @@ export default function CategoriesPage() {
     <main className="catalog-page categories-page">
       <div className="catalog-shell">
         <div className="catalog-heading">
-          <p className="section-kicker">SHOP YOUR WAY</p>
-          <h1>Find your kind of good.</h1>
-          <p>Explore pre-loved pieces by category. Your next favourite is in here somewhere.</p>
+          <p className="section-kicker">PRE-LOVED MARKETPLACE</p>
+          <h1>Shop by category</h1>
+          <p>Browse fashion, gadgets, bags, shoes and more.</p>
         </div>
         <div className="categories-grid">
           {categories.map((category, index) => (
