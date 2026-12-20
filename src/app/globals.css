@@ -2134,6 +2134,19 @@ body:has(.auth-page) .mobile-bottom-nav {
 .sell-submit-button {
   width: 100%;
 }
+.sell-submit-button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+.sell-form-error {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e8b8bf;
+  background: #f9e3e5;
+  color: #861d37;
+  font-size: 11px;
+  line-height: 1.5;
+}
 .seller-heading,
 .admin-heading {
   display: flex;
@@ -2141,6 +2154,15 @@ body:has(.auth-page) .mobile-bottom-nav {
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 28px;
+}
+.seller-submission-success {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid #b8d8bc;
+  background: #e6f1e8;
+  color: #355b3a;
+  font-size: 11px;
+  line-height: 1.5;
 }
 .seller-add-button {
   flex: 0 0 auto;

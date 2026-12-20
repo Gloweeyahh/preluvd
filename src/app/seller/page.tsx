@@ -11,7 +11,12 @@ type SellerListing = {
   listing_photos: { url: string; is_cover: boolean | null }[] | null;
 };
 
-export default async function SellerDashboardPage() {
+export default async function SellerDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ submitted?: string }>;
+}) {
+  const { submitted } = await searchParams;
   const supabase = await createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/auth");
@@ -35,6 +40,11 @@ export default async function SellerDashboardPage() {
           </div>
           <Link href="/sell" className="seller-add-button">Add new item <span>＋</span></Link>
         </div>
+        {submitted === "1" && (
+          <p className="seller-submission-success" role="status">
+            Your listing was submitted for review. Its status will appear below.
+          </p>
+        )}
         <section className="seller-listings">
           <div className="seller-listings-heading">
             <h2>All listings</h2>
