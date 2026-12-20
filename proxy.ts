@@ -36,9 +36,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isPublic = ["/", "/auth", "/terms", "/privacy", "/refund-policy"].includes(
-    request.nextUrl.pathname,
-  );
+  const pathname = request.nextUrl.pathname;
+  const isPublic =
+    ["/", "/auth", "/terms", "/privacy", "/refund-policy", "/search", "/categories"].includes(pathname) ||
+    pathname.startsWith("/product/");
 
   // API routes return their own JSON authentication errors; do not redirect
   // fetch clients to the HTML sign-in page.

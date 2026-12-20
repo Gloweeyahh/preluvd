@@ -23,6 +23,7 @@ The goal is to make Preluvd as convincing and reliable as possible for a product
 
 - [x] Verify the actual app behavior for `/` and `/home`. `/` is the live-listings marketplace, while `/home` was an older hard-coded demo. `/home` now redirects to `/`, and auth, listing-submit, and admin revalidation use the canonical route.
 - [x] Fix Supabase session refresh during Server Component rendering. The Proxy now forwards refreshed cookies to downstream rendering and the browser; the server client safely ignores cookie writes that Next.js disallows during Server Component rendering.
+- [x] Allow signed-out visitors to browse public listings, but require authentication for listing submissions, cart changes, and checkout; add a sign-out action to the profile page.
 - [ ] Verify new email and Google accounts get a corresponding `profiles` row. If not, add reliable, idempotent profile provisioning and test it.
 - [ ] Re-check `preluvd_is_admin()` privileges and its `SECURITY DEFINER` configuration. Tighten only confirmed over-broad access; test both permitted and denied roles.
 - [ ] Check whether leaked-password protection is available in the existing Supabase plan. Enable it if available without upgrading.

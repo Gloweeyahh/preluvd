@@ -6,6 +6,15 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 export async function createListing(formData: FormData) {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/auth");
+  }
+
   const title = String(formData.get("title") ?? "");
   const description = String(formData.get("description") ?? "");
   const category = String(formData.get("category") ?? "");
@@ -15,15 +24,6 @@ export async function createListing(formData: FormData) {
 
   if (!title || !category || !condition || !size || !price) {
     throw new Error("Please fill in all listing details.");
-  }
-
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/auth");
   }
 
   const { error } = await supabase.from("listings").insert({

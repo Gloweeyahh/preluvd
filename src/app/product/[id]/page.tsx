@@ -19,9 +19,12 @@ function money(value: number) {
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createServerSupabaseClient();
-  const { data: listing } = await supabase.from("listings")
-    .select("id,seller_id,title,description,price,listed_price,category,condition,size,status,listing_photos(url,is_cover)")
-    .eq("id", id).eq("status", "live").maybeSingle();
+  const [{ data: { user } }, { data: listing }] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from("listings")
+      .select("id,seller_id,title,description,price,listed_price,category,condition,size,status,listing_photos(url,is_cover)")
+      .eq("id", id).eq("status", "live").maybeSingle(),
+  ]);
 
   if (!listing) notFound();
 
@@ -66,8 +69,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               <div><dt>Delivery</dt><dd>Delivery options at checkout</dd></div>
             </dl>
             <div className="product-actions">
-              <AddToCartButton listingId={listing.id} />
-              <Link href="/cart" className="product-buy-link">View your bag</Link>
+              <AddToCartButton listingId={listing.id} isAuthenticated={Boolean(user)} />
+              {user && <Link href="/cart" className="product-buy-link">View your bag</Link>}
             </div>
             <p className="product-assurance">Secure payments · Buyer protection · Abuja, Nigeria</p>
           </section>

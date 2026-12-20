@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { signOut } from "@/app/auth/actions";
 
 export default async function ProfilePage() {
   const supabase = await createServerSupabaseClient();
@@ -28,7 +29,12 @@ export default async function ProfilePage() {
             {profile?.avatar_url ? <img src={profile.avatar_url} alt="" className="profile-avatar" /> : <div className="profile-avatar profile-avatar-fallback">{initial}</div>}
             <div><p className="section-kicker">MEMBER ACCOUNT</p><h2>{name}</h2><p>{user.email}</p></div>
           </div>
-          <Link href="/settings/bank" className="account-secondary-button">Payout settings ↗</Link>
+          <div className="account-profile-actions">
+            <Link href="/settings/bank" className="account-secondary-button">Payout settings ↗</Link>
+            <form action={signOut}>
+              <button type="submit" className="account-secondary-button">Sign out</button>
+            </form>
+          </div>
         </section>
         <section className="account-stat-grid" aria-label="Account activity">
           <div><span>YOUR LISTINGS</span><strong>{listingCount ?? 0}</strong></div>

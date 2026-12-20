@@ -1,6 +1,13 @@
+import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { redirect } from "next/navigation";
 import { createListing } from "./actions";
 
-export default function SellPage() {
+export default async function SellPage() {
+  const supabase = await createServerSupabaseClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) redirect("/auth");
+
   return (
     <main className="sell-page">
       <div className="sell-shell">
