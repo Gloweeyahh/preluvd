@@ -24,8 +24,8 @@ The goal is to make Preluvd as convincing and reliable as possible for a product
 - [x] Verify the actual app behavior for `/` and `/home`. `/` is the live-listings marketplace, while `/home` was an older hard-coded demo. `/home` now redirects to `/`, and auth, listing-submit, and admin revalidation use the canonical route.
 - [x] Fix Supabase session refresh during Server Component rendering. The Proxy now forwards refreshed cookies to downstream rendering and the browser; the server client safely ignores cookie writes that Next.js disallows during Server Component rendering.
 - [x] Allow signed-out visitors to browse public listings, but require authentication for listing submissions, cart changes, and checkout; add a sign-out action to the profile page.
-- [ ] Verify new email and Google accounts get a corresponding `profiles` row. If not, add reliable, idempotent profile provisioning and test it.
-- [ ] Re-check `preluvd_is_admin()` privileges and its `SECURITY DEFINER` configuration. Tighten only confirmed over-broad access; test both permitted and denied roles.
+- [x] Verify new email and Google accounts get a corresponding `profiles` row. If not, add reliable, idempotent profile provisioning and test it.
+- [ ] Re-check `preluvd_is_admin()` privileges and its `SECURITY DEFINER` configuration. The live definitions only check the caller's own `auth.uid()` profile; the private helper uses an empty search path, and neither ACL grants to `PUBLIC`. `anon` and `authenticated` have explicit EXECUTE grants. Direct anonymous calls to the private helper are blocked by private-schema permissions, while an authenticated call without a user claim returned false. Still verify anonymous listing RLS behavior because its live policy references the private helper before changing grants or policies.
 - [ ] Check whether leaked-password protection is available in the existing Supabase plan. Enable it if available without upgrading.
 - [ ] Reconcile the `listing_photos` delete privilege with the intended owner/admin policy.
 - [ ] Compare live migration history, checked-in migrations, and `schema.sql`. Make a safe, repeatable setup for a fresh test database; never reset production to make the files match.
@@ -34,7 +34,7 @@ The goal is to make Preluvd as convincing and reliable as possible for a product
 
 ## Phase 2 — Demonstrate the marketplace journeys
 
-- [ ] Let a seller create a listing with multiple photos, previews, a cover image, and clear upload errors.
+- [ ] Apply listing/storage permissions in Supabase, then test a seller submission with 2–3 photos, pending review in `/admin`, and approval on the public marketplace.
 - [ ] Let an admin approve or reject a listing; show the seller the updated status.
 - [ ] Confirm approved listings appear on the public marketplace and product photos load.
 - [ ] Make product favourites/wishlist actions work, or clearly hide them until they do.

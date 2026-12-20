@@ -2,11 +2,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { signOut } from "@/app/auth/actions";
+import { getAdminStatus } from "@/lib/authz";
 
 export default async function ProfilePage() {
   const supabase = await createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/auth");
+  const adminStatus = await getAdminStatus(user.id);
 
   const [{ data: profile }, { count: listingCount }, { count: purchaseCount }, { count: salesCount }, { data: ratings }] = await Promise.all([
     supabase.from("profiles").select("username,full_name,avatar_url,delivery_address,is_seller,created_at").eq("id", user.id).maybeSingle(),
@@ -48,6 +50,14 @@ export default async function ProfilePage() {
           <Link href="/cart"><span><strong>Your shopping bag</strong><small>Pick up where you left off</small></span><b>↗</b></Link>
           <Link href="/notifications"><span><strong>Notifications</strong><small>Updates about your Preluvd activity</small></span><b>↗</b></Link>
           <Link href="/settings/bank"><span><strong>Payout details</strong><small>Bank and seller payment setup</small></span><b>↗</b></Link>
+          {adminStatus === true && (
+            <Link href="/admin"><span><strong>Listing review</strong><small>Approve or reject seller submissions</small></span><b>↗</b></Link>
+          )}
+          {adminStatus === null && (
+            <p className="account-admin-error" role="alert">
+              Admin access could not be checked. Refresh this page or open /admin directly.
+            </p>
+          )}
         </section>
       </div>
     </main>

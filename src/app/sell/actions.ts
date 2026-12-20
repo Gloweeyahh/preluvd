@@ -2,6 +2,7 @@
 
 import { calcListedPrice } from "@/lib/pricing";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { LISTING_PHOTO_BUCKET, LISTING_PHOTO_MAX_COUNT, LISTING_PHOTO_MIN_COUNT } from "@/lib/listing-photo-config";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -39,6 +40,21 @@ export async function createListing(
 
   if (!user) {
     redirect("/auth");
+  }
+
+  const rawPhotoPaths = formData.getAll("photoPaths");
+  const photoPathPattern = new RegExp(`^${user.id}/[\\da-f-]{36}\\.(jpg|png|webp)$`, "i");
+  const photoPaths = rawPhotoPaths.filter(
+    (path): path is string => typeof path === "string" && photoPathPattern.test(path),
+  );
+
+  if (
+    photoPaths.length !== rawPhotoPaths.length ||
+    photoPaths.length < LISTING_PHOTO_MIN_COUNT ||
+    photoPaths.length > LISTING_PHOTO_MAX_COUNT ||
+    new Set(photoPaths).size !== photoPaths.length
+  ) {
+    return { error: "Upload 2 or 3 valid item photos before submitting." };
   }
 
   const parsed = listingSchema.safeParse({
@@ -84,8 +100,11 @@ export async function createListing(
     return { error: "Enter a lower seller price and try again." };
   }
 
+  let listingId: string | null = null;
   try {
-    const { error } = await supabase.from("listings").insert({
+    const { data: listing, error } = await supabase
+      .from("listings")
+      .insert({
       seller_id: user.id,
       title: parsed.data.title,
       description: parsed.data.description,
@@ -95,7 +114,9 @@ export async function createListing(
       price: parsed.data.price,
       listed_price: listedPrice,
       status: "pending",
-    });
+      })
+      .select("id")
+      .single();
 
     if (error) {
       console.error("[createListing] Listing insert was rejected.", {
@@ -104,9 +125,70 @@ export async function createListing(
       });
       return { error: "We couldn't submit your listing. Please try again in a moment." };
     }
+
+    listingId = listing.id;
   } catch (error) {
     console.error("[createListing] Listing insert request failed.", error);
     return { error: "We couldn't reach the listing service. Please try again." };
+  }
+
+  if (!listingId) {
+    return { error: "We couldn't confirm your listing was created. Please try again." };
+  }
+
+  const photoRows = photoPaths.map((path, index) => ({
+    listing_id: listingId,
+    url: supabase.storage.from(LISTING_PHOTO_BUCKET).getPublicUrl(path).data.publicUrl,
+    storage_path: path,
+    is_cover: index === 0,
+  }));
+
+  let photoInsertFailed = false;
+  try {
+    const { error } = await supabase.from("listing_photos").insert(photoRows);
+    if (error) {
+      console.error("[createListing] Listing photos insert was rejected.", {
+        code: error.code,
+        message: error.message,
+      });
+      photoInsertFailed = true;
+    }
+  } catch (error) {
+    console.error("[createListing] Listing photos insert request failed.", error);
+    photoInsertFailed = true;
+  }
+
+  if (photoInsertFailed) {
+    let listingRolledBack = false;
+    try {
+      const { data: deletedListing, error } = await supabase
+        .from("listings")
+        .delete()
+        .eq("id", listingId)
+        .eq("seller_id", user.id)
+        .eq("status", "pending")
+        .select("id")
+        .maybeSingle();
+
+      if (error) {
+        console.error("[createListing] Failed to roll back listing after photo failure.", {
+          code: error.code,
+          message: error.message,
+        });
+      } else {
+        listingRolledBack = Boolean(deletedListing);
+      }
+    } catch (error) {
+      console.error("[createListing] Listing rollback request failed.", error);
+    }
+
+    if (!listingRolledBack) {
+      return {
+        error: "Your listing may have been saved without its photos. Please contact support before submitting again.",
+      };
+    }
+
+    return { error: "We couldn't save the photos, so your listing wasn't submitted. Please try again." };
   }
 
   revalidatePath("/seller");

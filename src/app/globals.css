@@ -1454,6 +1454,12 @@ body{font-family:var(--font-sans)}
   color: #8c1737;
   font-size: 17px;
 }
+.account-admin-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #861d37;
+  font-size: 10px;
+}
 .orders-section {
   margin-top: 20px;
   border: 1px solid #eee0d9;
@@ -2099,6 +2105,38 @@ body:has(.auth-page) .mobile-bottom-nav {
   min-height: 100px;
   resize: vertical;
 }
+.sell-photo-upload > p {
+  margin: -2px 0 8px;
+  color: #806b68;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.sell-photo-input {
+  min-height: 42px;
+  padding: 8px;
+}
+.sell-photo-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+.sell-photo-previews figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #eee0d9;
+  background: #fff;
+}
+.sell-photo-previews img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.sell-photo-previews figcaption {
+  padding: 6px 8px;
+  color: #705c58;
+  font-size: 9px;
+}
 .sell-form input:focus,
 .sell-form textarea:focus,
 .sell-form select:focus {
@@ -2280,19 +2318,27 @@ body:has(.auth-page) .mobile-bottom-nav {
 }
 .admin-listing-card {
   display: grid;
-  grid-template-columns: 165px minmax(0, 1fr);
+  grid-template-columns: 190px minmax(0, 1fr);
   border: 1px solid #eee0d9;
   background: #fffdfb;
 }
+.admin-listing-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 4px;
+  padding: 6px;
+  background: #f3e5e0;
+}
 .admin-listing-image {
-  width: 165px;
-  height: 100%;
-  min-height: 180px;
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
   background: #f3e5e0;
 }
 .admin-image-placeholder {
   display: grid;
+  grid-column: 1 / -1;
   place-items: center;
   color: #806b68;
   font-size: 10px;
@@ -2412,10 +2458,8 @@ body:has(.auth-page) .mobile-bottom-nav {
   .admin-listing-card {
     grid-template-columns: 1fr;
   }
-  .admin-listing-image {
-    width: 100%;
-    height: 190px;
-    min-height: 0;
+  .admin-listing-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .admin-listing-content {
     grid-template-columns: 1fr;

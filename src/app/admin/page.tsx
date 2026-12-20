@@ -12,7 +12,7 @@ export default async function AdminPage() {
     const photos = listing.listing_photos as { url: string; is_cover: boolean | null }[] | null;
     return {
       ...listing,
-      image: photos?.find((photo) => photo.is_cover)?.url ?? photos?.[0]?.url,
+      photos: (photos ?? []).sort((first, second) => Number(second.is_cover) - Number(first.is_cover)),
     };
   });
 
@@ -38,7 +38,20 @@ export default async function AdminPage() {
           <div className="admin-list">
             {pendingListings.map((listing) => (
               <article key={listing.id} className="admin-listing-card">
-                {listing.image ? <img className="admin-listing-image" src={listing.image} alt="" /> : <div className="admin-listing-image admin-image-placeholder">Pre-loved</div>}
+                <div className="admin-listing-photos" aria-label={`Photos for ${listing.title}`}>
+                  {listing.photos.length ? (
+                    listing.photos.map((photo, index) => (
+                      <img
+                        key={`${photo.url}-${index}`}
+                        className="admin-listing-image"
+                        src={photo.url}
+                        alt={`${listing.title} photo ${index + 1}`}
+                      />
+                    ))
+                  ) : (
+                    <div className="admin-listing-image admin-image-placeholder">No photos</div>
+                  )}
+                </div>
                 <div className="admin-listing-content">
                   <div>
                     <p className="admin-category">

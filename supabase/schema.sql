@@ -34,6 +34,7 @@ create table listing_photos (
   id uuid default gen_random_uuid() primary key,
   listing_id uuid references listings(id) on delete cascade,
   url text not null,
+  storage_path text,
   is_cover boolean default false,
   created_at timestamp default now()
 );
