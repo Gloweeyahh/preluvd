@@ -36,7 +36,7 @@ export default function AuthPage() {
         if (signInError) throw signInError;
       }
 
-      router.push("/home");
+      router.push("/");
       router.refresh();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Authentication failed.");

@@ -2,7 +2,11 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
-  const response = NextResponse.next({ request });
+  if (request.nextUrl.pathname === "/home") {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -12,9 +16,16 @@ export async function proxy(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value),
+          );
+          response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options),
+          );
+          Object.entries(headers).forEach(([name, value]) =>
+            response.headers.set(name, value),
           );
         },
       },
@@ -34,14 +45,26 @@ export async function proxy(request: NextRequest) {
   const isApiRoute = request.nextUrl.pathname.startsWith("/api/");
 
   if (!user && !isPublic && !isApiRoute) {
-    return NextResponse.redirect(new URL("/auth", request.url));
+    return redirectWithSupabaseCookies(new URL("/auth", request.url), response);
   }
 
   if (user && request.nextUrl.pathname === "/auth") {
-    return NextResponse.redirect(new URL("/home", request.url));
+    return redirectWithSupabaseCookies(new URL("/", request.url), response);
   }
 
   return response;
+}
+
+function redirectWithSupabaseCookies(url: URL, response: NextResponse) {
+  const redirectResponse = NextResponse.redirect(url);
+  response.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
+
+  for (const header of ["cache-control", "expires", "pragma"]) {
+    const value = response.headers.get(header);
+    if (value) redirectResponse.headers.set(header, value);
+  }
+
+  return redirectResponse;
 }
 
 export const config = {

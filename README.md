@@ -1,6 +1,10 @@
 # Preluvd
 
-Preluvd is a Nigerian preloved fashion marketplace built with Next.js, Supabase, and Paystack. Sellers list secondhand fashion, buyers pay through escrow-backed checkout, and the platform takes a small buyer-protection fee built into the listed price.
+Preluvd is a Nigerian preloved fashion marketplace prototype built with Next.js, Supabase, and Paystack. Its pitch demo should use test data and Paystack test mode only; real-money escrow and seller payouts must not be presented as working until they have been completed and verified.
+
+## Pitch-readiness roadmap
+
+See [PITCH_READINESS_TODO.md](./PITCH_READINESS_TODO.md) for the no-new-spend demo checklist, current status, and features deferred until a real-marketplace launch.
 
 ## Stack
 
@@ -34,7 +38,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-## Production deploy checklist
+## Full production deployment checklist
+
+This is for a future real-marketplace launch; it is not required for the no-spend pitch demo. Do not enable live payments or create billable services as part of the demo checklist.
 
 1. Create Supabase project and run the database SQL schema.
 2. In Supabase Auth URL Configuration, set the Site URL to `https://preluvd.vercel.app` and allow `https://preluvd.vercel.app/auth/callback` and `https://preluvd.vercel.app/auth/reset-password` as redirect URLs. Keep localhost URLs only for local development.
