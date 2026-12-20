@@ -36,7 +36,7 @@ export async function approveListing(formData: FormData) {
 
   if (error) throw new Error("Unable to approve listing.");
   revalidatePath("/admin");
-  revalidatePath("/home");
+  revalidatePath("/");
 }
 
 export async function rejectListing(formData: FormData) {
@@ -51,5 +51,5 @@ export async function rejectListing(formData: FormData) {
 
   if (error) throw new Error("Unable to reject listing.");
   revalidatePath("/admin");
-  revalidatePath("/home");
+  revalidatePath("/");
 }

@@ -43,5 +43,5 @@ export async function createListing(formData: FormData) {
   }
 
   revalidatePath("/sell");
-  redirect("/home");
+  redirect("/");
 }

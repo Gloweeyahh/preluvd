@@ -21,7 +21,7 @@ export default function ResetPasswordPage() {
 
       if (updateError) throw updateError;
 
-      router.push("/home");
+      router.push("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to update your password.");
     } finally {

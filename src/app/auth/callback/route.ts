@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
 
-  const response = NextResponse.redirect(new URL("/home", request.url));
+  const response = NextResponse.redirect(new URL("/", request.url));
 
   if (code) {
     const supabase = createServerClient(
