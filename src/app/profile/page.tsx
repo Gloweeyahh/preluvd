@@ -32,7 +32,7 @@ export default async function ProfilePage() {
             <div><p className="section-kicker">MEMBER ACCOUNT</p><h2>{name}</h2><p>{user.email}</p></div>
           </div>
           <div className="account-profile-actions">
-            <Link href="/settings/bank" className="account-secondary-button">Payout settings ↗</Link>
+            <Link href="/settings/bank" className="account-secondary-button">Payout settings</Link>
             <form action={signOut}>
               <button type="submit" className="account-secondary-button">Sign out</button>
             </form>
@@ -45,13 +45,13 @@ export default async function ProfilePage() {
           <div><span>SELLER RATING</span><strong>{averageRating}{ratings?.length ? <small> / 5</small> : null}</strong></div>
         </section>
         <section className="account-links">
-          <Link href="/orders"><span><strong>Orders & purchases</strong><small>Track purchases and delivery updates</small></span><b>↗</b></Link>
-          <Link href="/seller"><span><strong>Your selling space</strong><small>Manage listings and sales activity</small></span><b>↗</b></Link>
-          <Link href="/cart"><span><strong>Your shopping bag</strong><small>Pick up where you left off</small></span><b>↗</b></Link>
-          <Link href="/notifications"><span><strong>Notifications</strong><small>Updates about your Preluvd activity</small></span><b>↗</b></Link>
-          <Link href="/settings/bank"><span><strong>Payout details</strong><small>Bank and seller payment setup</small></span><b>↗</b></Link>
+          <Link href="/orders"><span><strong>Orders & purchases</strong><small>Track purchases and delivery updates</small></span></Link>
+          <Link href="/seller"><span><strong>Your selling space</strong><small>Manage listings and sales activity</small></span></Link>
+          <Link href="/cart"><span><strong>Your shopping bag</strong><small>Pick up where you left off</small></span></Link>
+          <Link href="/notifications"><span><strong>Notifications</strong><small>Updates about your Preluvd activity</small></span></Link>
+          <Link href="/settings/bank"><span><strong>Payout details</strong><small>Bank and seller payment setup</small></span></Link>
           {adminStatus === true && (
-            <Link href="/admin"><span><strong>Listing review</strong><small>Approve or reject seller submissions</small></span><b>↗</b></Link>
+            <Link href="/admin"><span><strong>Listing review</strong><small>Approve or reject seller submissions</small></span></Link>
           )}
           {adminStatus === null && (
             <p className="account-admin-error" role="alert">

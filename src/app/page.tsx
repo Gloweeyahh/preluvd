@@ -78,7 +78,7 @@ export default async function MarketplaceHome() {
             <span className="pl-sell-eyebrow">A FRESH START FOR YOUR FINDS</span>
             <h2>Sell your<br />pre-loved items</h2>
             <p>Give your items a new home and earn from them.</p>
-            <Link href="/sell">Start Selling <span>→</span></Link>
+            <Link href="/sell">Start Selling</Link>
           </div>
           <img className="pl-sell-feature-image" src="/images/preluvd-red-purse.webp" alt="" />
         </aside>
@@ -94,7 +94,7 @@ export default async function MarketplaceHome() {
       </nav>
 
       <section className="pl-trending">
-        <div className="pl-section-heading"><h2>Trending on Preluvd <span>🔥</span></h2><Link href="/search">See All <span>→</span></Link></div>
+        <div className="pl-section-heading"><h2>Trending on Preluvd <span>🔥</span></h2><Link href="/search">See All</Link></div>
         {listings.length ? (
           <div className="pl-product-grid">
             {listings.slice(0, 5).map((item, index) => <ProductCard item={item} index={index} key={item.id} />)}
@@ -103,15 +103,15 @@ export default async function MarketplaceHome() {
           <div className="pl-empty-market">
             <h3>Be first to discover the good stuff.</h3>
             <p>New pre-loved pieces will appear here as sellers list them.</p>
-            <Link href="/sell">List your first item →</Link>
+            <Link href="/sell">List your first item</Link>
           </div>
         )}
       </section>
 
       <section className="pl-promo-grid" aria-label="Explore the marketplace">
-        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small><b>Shop the edit <i>→</i></b></span><img src="https://pngimg.com/uploads/cap/cap_PNG5684.png" alt="" /></Link>
-        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small><b>See what’s new <i>→</i></b></span><img src="/images/preluvd-red-purse.webp" alt="" /></Link>
-        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small><b>Explore brands <i>→</i></b></span><img src="https://pngimg.com/uploads/vans/vans_PNG12.png" alt="" /></Link>
+        <Link href="/search?maxPrice=10000" className="pl-promo-card pl-promo-budget"><span><strong>Under ₦10,000</strong><small>Great finds, smaller prices.</small><b>Shop the edit</b></span><img src="https://pngimg.com/uploads/cap/cap_PNG5684.png" alt="" /></Link>
+        <Link href="/search?sort=newest" className="pl-promo-card pl-promo-new"><span><strong>New Listings Daily</strong><small>Fresh pre-loved items, always.</small><b>See what’s new</b></span><img src="/images/preluvd-red-purse.webp" alt="" /></Link>
+        <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small><b>Explore brands</b></span><img src="https://pngimg.com/uploads/vans/vans_PNG12.png" alt="" /></Link>
       </section>
       <section className="pl-trust" id="how-it-works"><span>Buy with confidence</span><span>Give good things another life</span><span>Find value in every piece</span></section>
     </main>

@@ -34,9 +34,7 @@ export default async function SiteHeader() {
   return (
     <>
       <div className="pl-announcement">
-        <span className="pl-announcement-arrow" aria-hidden="true">‹</span>
-        <p><span aria-hidden="true">♧</span> Pre-loved. Style-forward. Now in Abuja <i /> Buy &amp; Sell Gently Used Fashion, Beauty, Tech &amp; More</p>
-        <span className="pl-announcement-arrow" aria-hidden="true">›</span>
+        <p>Pre-loved. Style-forward. Now in Abuja <i /> Buy &amp; Sell Gently Used Fashion, Beauty, Tech &amp; More</p>
       </div>
       <header className="pl-header">
         <div className="pl-header-main">

@@ -20,7 +20,7 @@ export default async function OrdersPage() {
   const saleRows = (sales ?? []) as unknown as Order[];
 
   function OrderList({ rows, empty }: { rows: Order[]; empty: string }) {
-    if (!rows.length) return <div className="account-empty"><p>{empty}</p><Link href="/search">Explore the marketplace ↗</Link></div>;
+    if (!rows.length) return <div className="account-empty"><p>{empty}</p><Link href="/search">Explore the marketplace</Link></div>;
     return <div className="order-list">{rows.map((order) => {
       const image = order.listings?.listing_photos?.find((photo) => photo.is_cover)?.url ?? order.listings?.listing_photos?.[0]?.url;
       return <Link href={`/orders/${order.id}`} className="order-row" key={order.id}>

@@ -52,7 +52,7 @@ export default function HeroCarousel() {
               <span className="pl-pill">{slide.eyebrow}</span>
               <h1>{slide.title}</h1>
               <p>{slide.description}</p>
-              <Link href={slide.href} className="pl-cta">{slide.action}<span>→</span></Link>
+              <Link href={slide.href} className="pl-cta">{slide.action}</Link>
             </div>
             <div className="pl-carousel-image">
               <img src={slide.image} alt={slide.imageAlt} />

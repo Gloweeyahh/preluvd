@@ -63,7 +63,7 @@ export default async function CartPage() {
             <span aria-hidden="true">♡</span>
             <h2>Your bag is waiting for something lovely.</h2>
             <p>Browse the marketplace and find a pre-loved piece to make your own.</p>
-            <Link href="/search" className="cart-continue-button">Explore items <span>→</span></Link>
+            <Link href="/search" className="cart-continue-button">Explore items</Link>
           </div>
         ) : (
           <div className="cart-layout">

@@ -12,5 +12,5 @@ const paths: Record<CategoryIconName, React.ReactNode> = {
 };
 
 export default function CategoryIcon({ name }: { name: CategoryIconName }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+  return <svg className={`category-icon-glyph category-icon-glyph-${name}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }

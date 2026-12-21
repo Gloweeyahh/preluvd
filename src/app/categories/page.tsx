@@ -22,11 +22,10 @@ export default function CategoriesPage() {
           <p>Browse fashion, gadgets, bags, shoes and more.</p>
         </div>
         <div className="categories-grid">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <Link className="category-tile" href={`/search?category=${category.slug}`} key={category.slug}>
               <span className="category-tile-art"><CategoryIcon name={category.icon} /></span>
               <span className="category-tile-copy"><strong>{category.name}</strong><small>{category.detail}</small></span>
-              <span className="category-tile-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>

@@ -136,7 +136,7 @@ export default async function SellerDashboardPage({
                 <Link href="/seller?status=pending">View pending submissions</Link>
               ) : null}
               {selectedView === "all" ? (
-                <Link href="/sell" className="seller-add-button">Create a listing <span>→</span></Link>
+                <Link href="/sell" className="seller-add-button">Create a listing</Link>
               ) : null}
             </div>
           )}
