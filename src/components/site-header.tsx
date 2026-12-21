@@ -42,8 +42,9 @@ export default async function SiteHeader() {
         <div className="pl-header-main">
           <BrandLogo className="pl-wordmark" />
           <nav className="pl-desktop-nav" aria-label="Main navigation">
-            <Link href="/categories">Shop <span aria-hidden="true">⌄</span></Link>
+            <Link href="/categories">Shop</Link>
             <Link href="/sell">Sell</Link>
+            <Link href="/seller">My listings</Link>
             <Link href="/#how-it-works">How It Works</Link>
           </nav>
           <form action="/search" className="pl-search" role="search">
