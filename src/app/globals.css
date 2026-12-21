@@ -416,11 +416,11 @@ img { display: block; max-width: 100%; }
 }
 
 /* APPROVED PRELUVD MARKETPLACE VISUAL SYSTEM */
-.pl-announcement{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;background:#4b071b;color:#fff8f4;font-size:11px}
+.pl-announcement{position:sticky;top:0;z-index:41;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;background:#4b071b;color:#fff8f4;font-size:11px}
 .pl-announcement p{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;flex:1;text-align:center;font-weight:500}
 .pl-announcement p i{height:13px;width:1px;background:#ffffff70}
 .pl-announcement-arrow{font-family:Georgia,serif;font-size:22px;line-height:1;color:#f2cbd0}
-.pl-header{position:sticky;top:0;z-index:40;background:#fffdfb;border-bottom:1px solid #f1e7e2}
+.pl-header{position:sticky;top:36px;z-index:40;background:#fffdfb;border-bottom:1px solid #f1e7e2}
 .pl-header-main{max-width:1600px;min-height:82px;margin:auto;padding:0 3.2%;display:flex;align-items:center;gap:clamp(18px,3vw,48px)}
 .pl-wordmark{display:flex;align-items:center;white-space:nowrap;color:#4b071b;font-family:Arial,sans-serif;font-size:35px;font-weight:600;letter-spacing:-2px}
 .pl-wordmark span{align-self:flex-start;margin:-2px 0 0 1px;color:#8b1838;font-family:Georgia,serif;font-size:29px;font-weight:400}
@@ -493,11 +493,11 @@ img { display: block; max-width: 100%; }
 .pl-footer div{display:flex;gap:16px;margin-left:auto}
 .mobile-bottom-nav{display:none}
 @media(max-width:760px){
-  .pl-announcement{height:32px;padding:0 10px;font-size:9px}
+  .pl-announcement{top:0;height:32px;padding:0 10px;font-size:9px}
   .pl-announcement p{gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:9px}
   .pl-announcement p i{display:none}
   .pl-announcement-arrow{font-size:18px}
-  .pl-header{position:sticky;top:0;z-index:40}
+  .pl-header{position:sticky;top:32px;z-index:40}
   .pl-header-main{min-height:61px;padding:0 16px;gap:8px}
   .pl-wordmark{font-size:29px;letter-spacing:-1.5px}
   .pl-wordmark span{font-size:24px}
