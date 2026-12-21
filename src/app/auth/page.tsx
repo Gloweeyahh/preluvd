@@ -64,14 +64,14 @@ export default function AuthPage() {
         <aside className="auth-visual">
           <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1200&q=90" alt="" />
           <div className="auth-visual-copy">
-            <BrandLogo className="auth-visual-logo" />
+            <BrandLogo variant="full" className="auth-visual-logo" />
             <p>Good style deserves<br />another chapter.</p>
             <span>PRE-LOVED. STYLE-FORWARD.</span>
           </div>
         </aside>
         <section className="auth-panel">
           <div className="auth-card">
-            <BrandLogo className="auth-brand" />
+            <BrandLogo variant="full" className="auth-brand" />
             <p className="auth-eyebrow">YOUR PRELUVD ACCOUNT</p>
             <h1>{mode === "sign-in" ? "Welcome back" : "Create your account"}</h1>
             <p className="auth-intro">Sign in to continue your pre-loved journey.</p>

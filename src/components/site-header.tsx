@@ -40,7 +40,7 @@ export default async function SiteHeader() {
       </div>
       <header className="pl-header">
         <div className="pl-header-main">
-          <BrandLogo className="pl-wordmark" />
+          <BrandLogo variant="mark" className="pl-header-brand" />
           <nav className="pl-desktop-nav" aria-label="Main navigation">
             <Link href="/categories">Shop</Link>
             <Link href="/sell">Sell</Link>

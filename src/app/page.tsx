@@ -68,6 +68,9 @@ export default async function MarketplaceHome() {
 
   return (
     <main className="pl-home">
+      <div className="pl-home-brand">
+        <BrandLogo variant="full" className="pl-home-brand-logo" />
+      </div>
       <section className="pl-featured-layout" aria-label="Featured collections">
         <HeroCarousel />
         <aside className="pl-sell-panel">
@@ -111,7 +114,6 @@ export default async function MarketplaceHome() {
         <Link href="/search" className="pl-promo-card pl-promo-brands"><span><strong>Top Brands</strong><small>Pre-loved pieces from brands you love.</small><b>Explore brands <i>→</i></b></span><img src="https://pngimg.com/uploads/vans/vans_PNG12.png" alt="" /></Link>
       </section>
       <section className="pl-trust" id="how-it-works"><span>Buy with confidence</span><span>Give good things another life</span><span>Find value in every piece</span></section>
-      <footer className="pl-footer"><BrandLogo className="pl-footer-logo" label="Preluvd home" /><span>Pre-loved. Style-forward.</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/sell">Sell with us</Link></div></footer>
     </main>
   );
 }
