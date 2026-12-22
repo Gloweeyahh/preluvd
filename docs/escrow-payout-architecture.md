@@ -9,18 +9,34 @@ This document describes application accounting and workflow. A database ledger i
 ## Agreed business rules
 
 1. A successful buyer payment creates an order and a provisional seller payable using the existing checkout price split.
-2. The buyer must confirm delivery. That confirmation timestamp starts a three-day return window.
-3. Seller payout is not eligible until the three-day window has expired and there is no open return or unresolved dispute.
-4. A return or dispute opened before payout eligibility freezes the affected order's seller payable until the case is resolved.
-5. Managers can pay one order at a time or combine multiple eligible orders for the same seller into one manual bank transfer.
-6. Seller payouts are external bank transfers initiated by authorised Preluvd account managers. The app records approval, transfer evidence/reference, and reconciliation; it does not call Paystack Transfers.
-7. For an approved return, the buyer refund is:
+2. The buyer must confirm delivery. That confirmation timestamp starts a three-working-day return window.
+3. Working days are Monday through Saturday. Sundays and Nigerian public holidays are excluded.
+4. The delivery-confirmation date is the starting point, not a counted working day. Count the next qualifying working days. Payout becomes eligible only after the third qualifying working day has fully elapsed.
+5. A return or dispute opened before payout eligibility freezes the affected order's seller payable until the case is resolved.
+6. Managers can pay one order at a time or combine multiple eligible orders for the same seller into one manual bank transfer.
+7. Seller payouts are external bank transfers initiated by authorised Preluvd account managers. The app records approval, transfer evidence/reference, and reconciliation; it does not call Paystack Transfers.
+8. For an approved return, the buyer refund is:
    `total amount actually paid - original delivery fee paid - 5% of total amount actually paid`.
-8. The 5% deduction is Preluvd's operational-cost contribution intended to cover return delivery. The actual return-delivery cost is not deducted a second time.
-9. The refund calculation is based on immutable amounts captured at checkout. It must not use current delivery pricing or current commission settings.
-10. A refund is a separate financial event. It must not be represented as a seller payout reversal unless the actual accounting entries support that treatment.
+9. The 5% deduction is Preluvd's operational-cost contribution intended to cover return delivery. The actual return-delivery cost is not deducted a second time.
+10. The refund calculation is based on immutable amounts captured at checkout. It must not use current delivery pricing or current commission settings.
+11. A refund is a separate financial event. It must not be represented as a seller payout reversal unless the actual accounting entries support that treatment.
 
-**Timing assumption to confirm before implementation:** interpret “three days” as 72 hours from the buyer's confirmed-delivery timestamp. If the policy means three calendar days instead, change the eligibility calculation before implementation.
+## Working-day calculation
+
+The three-working-day period is a calendar-policy rule, not a fixed 72-hour duration.
+
+- Use the delivery-confirmation timestamp as the starting event.
+- Do not count the delivery-confirmation date itself as day one.
+- Count Monday through Saturday as working days.
+- Exclude Sundays.
+- Exclude Nigerian public holidays using a maintained holiday calendar.
+- Eligibility begins only after the third counted working day has fully elapsed, using the configured Preluvd business timezone (Africa/Lagos).
+- Example: delivery confirmed on Friday, with no public holiday: Saturday is day 1, Sunday is excluded, Monday is day 2, Tuesday is day 3, and payout becomes eligible after Tuesday has ended (Wednesday at 00:00 Africa/Lagos).
+- If a holiday falls on a counted weekday or Saturday, skip it and continue counting.
+- If a holiday is announced or corrected after the original calculation, recompute eligibility against the authoritative holiday calendar and preserve an audit event if the eligibility timestamp changes.
+- The holiday calendar must record date, public name/reason, source, and last verification date. Do not rely on a hardcoded list that silently becomes stale.
+
+**Implementation decision:** store the raw delivery-confirmation timestamp and calculate eligibility from a versioned/maintained holiday calendar. The calculated `payout_eligible_at` may be stored as a cache/snapshot, but server-side payout approval must revalidate it against the current calendar and order holds.
 
 ## Current code findings (feature branch)
 
@@ -93,7 +109,7 @@ Suggested fields:
 - `status`: `requested`, `under_review`, `approved`, `return_in_transit`, `item_received`, `validated`, `rejected`, `closed`
 - `requested_at`, `reviewed_by`, `reviewed_at`, `resolution`, timestamps
 
-A return request must be checked against the order's delivery confirmation and policy window. An open return case blocks payout even if the three-day timer has expired.
+A return request must be checked against the order's delivery confirmation and policy window. An open return case blocks payout even if the three-working-day timer has expired.
 
 ### 5. `order_refunds`
 
@@ -154,7 +170,7 @@ Store all new financial amounts as integer kobo. Existing naira numeric fields m
 An order becomes payout-eligible only when all conditions hold:
 1. Payment is verified and the seller payable credit exists.
 2. Buyer delivery confirmation is recorded server-side.
-3. At least 72 hours have elapsed from that timestamp (subject to the timing-policy confirmation above).
+3. The three-working-day period has fully elapsed under the Monday-Saturday, excluding-Sunday-and-Nigerian-public-holidays calendar described above.
 4. No open return case exists.
 5. No unresolved dispute, fraud review, or other payout hold exists.
 6. The payable has not already been reserved or settled.
@@ -165,7 +181,7 @@ The seller cannot self-confirm delivery for payout eligibility. Delivery confirm
 
 1. Manager views eligible seller payables.
 2. Manager selects one order or multiple eligible orders for the same seller.
-3. Server-side transaction revalidates eligibility, calculates the total from ledger entries, and reserves the selected items.
+3. Server-side transaction revalidates eligibility against the holiday calendar and current holds, calculates the total from ledger entries, and reserves the selected items.
 4. A separately authorised manager approves the payout (recommended separation of requester and approver for larger batches; demo policy can enforce this consistently).
 5. Account manager performs the bank transfer outside Preluvd.
 6. Manager records the transfer reference, amount, date, destination account suffix, and evidence.
@@ -203,14 +219,14 @@ No Paystack Transfer API, recipient creation, or automatic disbursement is requi
 ## Implementation sequence
 
 1. Complete read-only schema reconciliation and inspect the live order, payment-intent, escrow, delivery, and profile columns, grants, and RLS.
-2. Confirm the delivery-fee calculation and normal-order accounting; confirm 72-hour vs calendar-day interpretation.
+2. Confirm the delivery-fee calculation and normal-order accounting; confirm the three-working-day calendar and authoritative Nigerian public-holiday source.
 3. Design a forward-only migration on the feature branch. Do not apply it to the hosted database until reviewed and explicitly approved.
 4. Add immutable order financial snapshots and seller ledger credit creation inside the existing atomic payment finaliser.
-5. Add buyer delivery confirmation and the three-day return-window eligibility calculation.
+5. Add buyer delivery confirmation and the three-working-day return-window eligibility calculation.
 6. Add return cases and the validated refund calculation.
 7. Add payout creation, item reservations, manager approval, external transfer recording, and reconciliation.
 8. Add manager finance screens and seller payout history.
-9. Test duplicate payment finalisation, duplicate payout approval, overlapping payout batches, return during the window, return after window but before payout, refund calculation/rounding, failed transfer, partial/unknown transfer, and reconciliation retries.
+9. Test duplicate payment finalisation, duplicate payout approval, overlapping payout batches, return during the window, return after window but before payout, public-holiday/weekend boundaries, refund calculation/rounding, failed transfer, partial/unknown transfer, and reconciliation retries.
 10. Keep live transfer and refund actions disabled unless separately authorised and verified.
 
 ## Explicit non-goals for this design phase
