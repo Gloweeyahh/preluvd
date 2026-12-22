@@ -151,7 +151,17 @@ The checkout/order records must preserve immutable amounts:
 
 Store all new financial amounts as integer kobo. Existing naira numeric fields may remain for backwards compatibility during migration, but new accounting logic must use the integer-kobo snapshot and must not recompute old orders from current listing prices.
 
-**Open pricing integration issue:** the inspected checkout currently charges the listing price only and does not include a separate delivery-fee field. Before implementing refund math, decide where the delivery fee is calculated, whether it is included in the Paystack charge, and how it is accounted for in a normal non-returned order. Do not infer or silently add a delivery fee to checkout.
+**Agreed delivery-pricing direction:** delivery is priced from an estimated package weight assigned using a maintained item-category baseline. The starting rate is **₦1,000 per kg**. For example, ordinary clothing may use a 1 kg baseline, while cameras and similar equipment may use a category-specific estimate in the 5–8 kg range. These are illustrative starting estimates, not verified weights for every product.
+
+- Maintain a server-controlled category-to-estimated-package-weight table. Sellers and buyers must not be able to submit an arbitrary weight or delivery fee as authoritative.
+- Base category estimates on reasonable, documented reference data and review/update them when better carrier or product data becomes available. Store the source and last-reviewed date for each baseline.
+- Calculate the delivery fee from the selected category baseline and the ₦1,000/kg rate. The exact policy for fractional kilograms and rounding must be defined before implementation; do not silently choose a rounding rule.
+- Show the estimated package weight and delivery fee before payment.
+- Include the calculated delivery fee in the Paystack checkout amount and preserve the exact fee, baseline/version, item amount, and total paid in the immutable order financial snapshot.
+- Refunds must use the original delivery fee actually charged, not a newly calculated fee or a later baseline.
+- The checkout and payment finaliser must use the same server-calculated snapshot so the amount verified with Paystack, the order total, and refund records reconcile exactly.
+
+**Implementation status:** the pricing direction and starting rate are agreed, but the category catalogue, authoritative reference sources, fractional-kilogram rounding, and integration into checkout/order accounting still need to be specified and implemented.
 
 ## Balance and reservation rules
 
@@ -219,7 +229,7 @@ No Paystack Transfer API, recipient creation, or automatic disbursement is requi
 ## Implementation sequence
 
 1. Complete read-only schema reconciliation and inspect the live order, payment-intent, escrow, delivery, and profile columns, grants, and RLS.
-2. Confirm the delivery-fee calculation and normal-order accounting; confirm the three-working-day calendar and authoritative Nigerian public-holiday source.
+2. Define and document the category weight baselines, reference sources, fractional-kilogram rounding, and normal-order delivery-fee accounting; confirm the three-working-day calendar and authoritative Nigerian public-holiday source.
 3. Design a forward-only migration on the feature branch. Do not apply it to the hosted database until reviewed and explicitly approved.
 4. Add immutable order financial snapshots and seller ledger credit creation inside the existing atomic payment finaliser.
 5. Add buyer delivery confirmation and the three-working-day return-window eligibility calculation.
